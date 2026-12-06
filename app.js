@@ -16,7 +16,7 @@ let catalogPromise;
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const sectionLabel=n=>n===0?"1–5":String(n);
 const normalize=text=>text.toLowerCase().replaceAll("ё","е").trim();
-const getView=()=>["collection","variants","homework","tests"].includes(location.hash.slice(1))?location.hash.slice(1):"bank";
+const getView=()=>location.hash.startsWith("#report=")?"report":["collection","variants","homework","tests"].includes(location.hash.slice(1))?location.hash.slice(1):"bank";
 function announce(message){
   clearTimeout(messageTimer);
   status.textContent=message;
@@ -169,6 +169,7 @@ function render(){
   else if(view==="variants")viewVariants();
   else if(view==="homework")viewHomework();
   else if(view==="tests")viewTests();
+  else if(view==="report")viewTestReport();
   else viewBank();
 }
 window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0);});
@@ -439,9 +440,12 @@ function viewTests(){
     return item+`<fieldset class="test-options"><legend>Задание ${i+1} · Выбери ответ</legend>${choices}</fieldset>${feedback}</article>`;
   });
   const score=run.finished?run.questions.filter(q=>q.options[run.picks[q.code]]===verifiedAnswers[q.code]).length:null;
-  panel.innerHTML=(run.finished?`<div class="test-result" role="status"><strong>Результат: ${score} из 10</strong></div>`:"")+
+  panel.innerHTML=(run.finished?`<div class="test-result" role="status"><strong>Результат: ${score} из 10</strong>${reportActions()}</div>`:"")+
     `<form id="test-form">${parts.join("")}${run.finished?"":`<div class="toolbar"><div id="test-progress" aria-live="polite">Отвечено: ${Object.keys(run.picks).length} из 10</div><button class="btn primary" id="finish-test" type="submit">Завершить тест</button></div>`}</form>`;
-  if(run.finished)return;
+  if(run.finished){
+    wireTestReport(section,variant,run,score);
+    return;
+  }
   const form=document.querySelector("#test-form");
   const progress=document.querySelector("#test-progress");
   form.addEventListener("change",event=>{
@@ -461,6 +465,105 @@ function viewTests(){
     run.finished=true;viewTests();
     document.querySelector(".test-result").scrollIntoView({block:"start"});
   });
+}
+
+const teacherTelegram="https://t.me/vasymptota";
+function reportActions(){
+  return '<div class="report-buttons">'+
+    '<button class="btn primary" type="button" id="copy-test-report">Скопировать отчёт</button>'+
+    `<a class="btn report-link" href="${teacherTelegram}" target="_blank" rel="noopener">Открыть Telegram</a>`+
+    '<a class="btn report-link" id="open-full-report">Полная работа</a></div>'+
+    '<textarea id="report-text" class="report-text" readonly hidden aria-label="Отчёт для Telegram"></textarea>';
+}
+const reportStyle=document.createElement("style");
+reportStyle.textContent=`
+  .report-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .report-link{display:inline-flex;align-items:center;text-decoration:none}
+  .report-text{width:100%;margin-top:10px;min-height:110px;padding:8px}
+  .report-answers{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;padding:10px;border-radius:8px;background:#f6f3fb}
+  .report-answers p{margin:0}.report-correct{color:#196545}.report-incorrect{color:#9e342b}
+`;
+document.head.append(reportStyle);
+
+function reportUrl(report){
+  const payload=new TextEncoder().encode(JSON.stringify(report));
+  const token=btoa(String.fromCharCode(...payload)).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");
+  const url=new URL("index.html",location.href);
+  url.hash="report="+token;
+  return url.href;
+}
+function decodeReport(){
+  const m=/^#report=([A-Za-z0-9_-]{1,2048})$/.exec(location.hash);
+  if(!m)return null;
+  try{
+    const token=m[1].replaceAll("-","+").replaceAll("_","/");
+    const bytes=Uint8Array.from(atob(token),c=>c.charCodeAt(0));
+    const data=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+    const validValue=/^-?\d+(?:,\d+|\/\d+)?$/;
+    if(data?.v!==1||!Number.isInteger(data.section)||!sections.some(s=>s.n===data.section)||
+       !Number.isInteger(data.variant)||data.variant<1||data.variant>99||
+       !Array.isArray(data.picks)||data.picks.length!==10)return null;
+    const seen=new Set();
+    for(const entry of data.picks){
+      if(!Array.isArray(entry)||entry.length!==2)return null;
+      const [code,value]=entry;
+      if(typeof code!=="string"||!Object.hasOwn(codes,code)||codes[code]!==data.section||
+         !Object.hasOwn(verifiedAnswers,code)||seen.has(code)||
+         typeof value!=="string"||value.length>60||!validValue.test(value))return null;
+      seen.add(code);
+    }
+    return data;
+  }catch{return null;}
+}
+function wireTestReport(section,variant,run,score){
+  const report={v:1,section:Number(section),variant:variant+1,
+    picks:run.questions.map(q=>[q.code,q.options[run.picks[q.code]]])};
+  const link=reportUrl(report);
+  const summary=report.picks.map(([code,value],i)=>{
+    const correct=verifiedAnswers[code];
+    return `${i+1}. ${code}: ${value}${value===correct?" ✓":` → ${correct}`}`;
+  }).join("\n");
+  const text=`ОГЭ по математике · № ${section} · тест ${variant+1}\nРезультат: ${score} из 10\n\n${summary}\n\nПолная работа с условиями и ответами:\n${link}`;
+  document.querySelector("#open-full-report").href=link;
+  document.querySelector("#copy-test-report").onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(text);
+      announce("Отчёт скопирован. Его можно вставить в Telegram.");
+    }catch{
+      const field=document.querySelector("#report-text");
+      field.hidden=false;field.value=text;field.focus();field.select();
+      announce("Нажми Ctrl + C, чтобы скопировать выделенный отчёт.");
+    }
+  };
+}
+async function viewTestReport(){
+  const versionNow=++version;
+  const report=decodeReport();
+  if(!report){
+    app.innerHTML=hero("Полная работа","Ссылка на отчёт повреждена или неполная.")+
+      '<div class="empty"><a href="#tests">Открыть тесты</a></div>';
+    return;
+  }
+  const score=report.picks.filter(([code,value])=>verifiedAnswers[code]===value).length;
+  app.innerHTML=hero("Полная работа",`ОГЭ № ${report.section} · Тест ${report.variant}`)+
+    `<p class="test-result"><strong>Результат по ответам из ссылки: ${score} из 10</strong></p><div id="report-work"><p class="muted" role="status">Загружаем условия заданий…</p></div>`;
+  const panel=document.querySelector("#report-work");
+  try{
+    const section=await getSection(report.section);
+    const byId=new Map(section.tasks.map(task=>[task.code,task]));
+    const tasks=await withShared(report.picks.map(([code])=>byId.get(code)));
+    if(versionNow!==version)return;
+    panel.innerHTML=tasks.map((task,i)=>{
+      const value=report.picks[i][1];
+      const correct=verifiedAnswers[task.code];
+      return card(task,{interactive:false}).replace(/<\/article>$/,"")+
+        `<div class="report-answers"><p><strong>Задание ${i+1}</strong></p><p>Ответ ученика: <strong>${escapeHtml(value)}</strong></p><p>Правильный ответ: <strong>${escapeHtml(correct)}</strong></p><p class="${value===correct?"report-correct":"report-incorrect"}">${value===correct?"Верно":"Ошибка"}</p></div></article>`;
+    }).join("");
+  }catch{
+    if(versionNow!==version)return;
+    panel.innerHTML='<div class="empty"><p>Условия не загрузились.</p><button class="btn">Повторить</button></div>';
+    panel.querySelector("button").onclick=viewTestReport;
+  }
 }
 
 render();
