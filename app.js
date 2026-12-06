@@ -25,7 +25,7 @@ function announce(message){
 }
 function getSection(n){
   if(!memory.has(n)){
-    memory.set(n,fetch(`bank/${n}.json`).then(response=>{
+    memory.set(n,fetch(`bank-${n}.json`).then(response=>{
       if(!response.ok) throw new Error(response.status);
       return response.json();
     }).catch(error=>{memory.delete(n);throw error;}));
@@ -153,7 +153,7 @@ async function viewCollection(){
 function viewVariants(){
   app.innerHTML=hero("Пробники ОГЭ","20 вариантов · по 25 заданий в каждом")+
     `<div class="variants">${Array.from({length:20},(_,i)=>String(i+1).padStart(2,"0")).map(n=>
-      `<article class="variant"><h2>Вариант ${n}</h2><p class="muted">235 минут · без ответов</p><a class="btn" href="pdf/OGE_variant_${n}.pdf" download aria-label="Скачать вариант ${n} в PDF">Скачать PDF</a></article>`).join("")}</div>`;
+      `<article class="variant"><h2>Вариант ${n}</h2><p class="muted">235 минут · без ответов</p><a class="btn" href="OGE_variant_${n}.pdf" download aria-label="Скачать вариант ${n} в PDF">Скачать PDF</a></article>`).join("")}</div>`;
 }
 function render(){
   version++;
