@@ -49,11 +49,11 @@ function condition(task,details=false){
   const content=`<div class="task-body">${task.shared}</div>`;
   return details?`<details class="condition" open><summary>Общее условие</summary>${content}</details>`:`<div class="condition">${content}</div>`;
 }
-function card(task,{print=false,showShared=true,index=0}={}){
+function card(task,{print=false,showShared=true,index=0,interactive=!print}={}){
   const token=task.seq===null?`№ ${sectionLabel(task.n)}`:`Вопрос ${task.seq}`;
   const label=print?`Задание ${index} · ${token} · ${task.code}`:`${token} · ФИПИ ${task.code}`;
   const action=print?"":`<button class="btn" type="button" data-code="${task.code}" aria-pressed="${selected.has(task.code)}">${selected.has(task.code)?"Убрать":"В подборку"}</button>`;
-  return `<article class="task"><div class="task-head"><span class="code">${label}</span>${action}</div>${showShared?condition(task,!print):""}<div class="task-body">${task.html}</div></article>`;
+  return `<article class="task"><div class="task-head"><span class="code">${label}</span>${interactive?`<span class="task-actions"><button class="btn" type="button" data-holst="${task.code}" title="Копировать условие как PNG">Для Holst</button>${task.group?`<button class="btn" type="button" data-holst="${task.code}" data-holst-pack="1">Блок для Holst</button>`:""}${action}</span>`:""}</div>${showShared?condition(task,!print):""}<div class="task-body">${task.html}</div></article>`;
 }
 async function withShared(tasks){
   return Promise.all(tasks.map(async task=>task.group?{...task,shared:(await getSection(0)).shared[task.group]}:task));
@@ -232,5 +232,109 @@ async function fillHomework(){
     results.querySelector("button").onclick=fillHomework;
   }
 }
+
+const holstStyle=`
+  .holst-image{width:850px;padding:26px 32px;background:#fff;color:#161d2d;
+    font:19px/1.45 Georgia,serif;box-sizing:border-box;overflow-wrap:break-word}
+  .holst-image *{box-sizing:border-box}
+  .holst-image header{font:700 15px/1.4 Arial,sans-serif;color:#443584;
+    padding-bottom:12px;border-bottom:1px solid #dcd4ed;margin-bottom:12px}
+  .holst-image h2{font:700 16px/1.4 Arial,sans-serif;margin:12px 0 6px}
+  .holst-image p{margin:5px 0}.holst-image img{max-width:100%;height:auto;vertical-align:middle}
+  .holst-image table{max-width:100%;border-spacing:0}
+  .holst-image table[align=right]{float:right;margin:4px 0 8px 12px}
+  .holst-image table[border="1"]{border-collapse:collapse}
+  .holst-image table[border="1"] td,.holst-image table[border="1"] th{border:1px solid #838b9c;padding:4px 6px}
+  .holst-image section{display:flow-root}
+  .holst-image .hint{font-weight:bold}
+  .holst-image .submit-outblock td.varinats-block>a+br,.holst-image .submit-outblock td.varinats-block>br:last-child{display:none}
+  .holst-image .holst-shared{background:#f6f3fb;padding:8px 13px;border-radius:8px;margin-bottom:15px}
+`;
+const holstCss=document.createElement("style");
+holstCss.textContent=holstStyle+
+  ".task-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}"+
+  ".holst-stage{position:fixed;left:-10000px;top:0;pointer-events:none}";
+document.head.append(holstCss);
+
+async function holstPng(task,pack){
+  const stage=document.createElement("div");
+  stage.className="holst-stage";
+  stage.setAttribute("aria-hidden","true");
+  const content=document.createElement("div");
+  content.className="holst-image";
+  const label=pack?"ОГЭ № 1–5 · Практический блок":task.group?`ОГЭ № 1–5 · Вопрос ${task.seq}`:`ОГЭ № ${task.n}`;
+  content.innerHTML=`<header>${label} · ФИПИ ${task.code}</header>`+
+    (task.shared?`<section class="holst-shared"><h2>Общее условие</h2>${task.shared}</section>`:"")+
+    (pack||[task]).map(item=>`<section>${pack?`<h2>Вопрос ${item.seq} · ФИПИ ${item.code}</h2>`:""}${item.html}</section>`).join("");
+  stage.append(content);
+  document.body.append(stage);
+  try{
+    await Promise.all([...content.querySelectorAll("img")].map(image=>image.decode()));
+    await document.fonts.ready;
+    const width=Math.ceil(content.getBoundingClientRect().width);
+    const height=Math.ceil(content.getBoundingClientRect().height);
+    const embeddedStyle=document.createElement("style");
+    embeddedStyle.textContent=holstStyle;
+    content.prepend(embeddedStyle);
+    const xml=new XMLSerializer().serializeToString(content);
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><foreignObject width="100%" height="100%">${xml}</foreignObject></svg>`;
+    const rendered=new Image();
+    rendered.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+    await rendered.decode();
+    const scale=Math.min(2,8192/Math.max(width,height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.ceil(width*scale);
+    canvas.height=Math.ceil(height*scale);
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#fff";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(rendered,0,0,canvas.width,canvas.height);
+    return await new Promise((resolve,reject)=>canvas.toBlob(blob=>{
+      if(blob)resolve(blob);else reject(new Error("PNG export failed"));
+    },"image/png"));
+  }finally{
+    stage.remove();
+  }
+}
+function downloadHolst(blob,code){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=`FIPI-${code}.png`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),15000);
+}
+app.addEventListener("click",async event=>{
+  const button=event.target.closest("[data-holst]");
+  if(!button)return;
+  const code=button.dataset.holst;
+  button.disabled=true;
+  const png=(async()=>{
+    const section=await getSection(codes[code]);
+    const task=section.tasks.find(item=>item.code===code);
+    let pack;
+    if(button.dataset.holstPack){
+      const index=await getHomeworkIndex();
+      const ids=Object.values(index[0]).flat().find(group=>group.includes(code));
+      if(!ids)throw new Error("Missing practice block");
+      const byId=new Map(section.tasks.map(item=>[item.code,item]));
+      pack=ids.map(id=>byId.get(id));
+    }
+    return holstPng({...task,shared:section.shared[task.group]},pack);
+  })();
+  try{
+    if(navigator.clipboard?.write&&typeof ClipboardItem==="function"){
+      try{
+        await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);
+        announce("Картинка скопирована. Вставь в Holst через Ctrl + V.");
+        return;
+      }catch{}
+    }
+    downloadHolst(await png,code);
+    announce("PNG скачан. Перетащи его на доску Holst.");
+  }catch{
+    announce("Не удалось сделать картинку. Попробуй ещё раз.");
+  }finally{button.disabled=false;}
+});
 
 render();
