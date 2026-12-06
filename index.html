@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Задания ОГЭ по математике, подборки и готовые варианты.">
+  <title>Просто математика · Банк ОГЭ</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#bank"><span class="mark" aria-hidden="true">π</span><span>Просто<br>математика</span></a>
+    <p class="side-label">МАТЕМАТИКА · ОГЭ</p>
+    <nav aria-label="Разделы сайта" id="navigation">
+      <a href="#bank" data-view="bank">Банк заданий</a>
+      <a href="#homework" data-view="homework">Домашние задания</a>
+      <a href="#collection" data-view="collection">Моя подборка <span id="nav-count">0</span></a>
+      <a href="#variants" data-view="variants">Пробники</a>
+    </nav>
+    <div class="author"><a href="https://t.me/prostomatematikka" target="_blank" rel="noopener">Виктория Лемнару</a><small>Telegram</small></div>
+  </aside>
+  <main>
+    <div class="workspace" id="app"></div>
+    <footer><a href="https://oge.fipi.ru/bank/index.php?proj=DE0E276E497AB3784C3FC4CC20248DC0" target="_blank" rel="noopener">Открытый банк ФИПИ</a><span>Распределение по номерам составлено по типам задач ОГЭ.</span></footer>
+  </main>
+  <div id="print-work" aria-hidden="true"></div>
+  <div id="status" role="status" aria-live="polite"></div>
+</body>
+</html>
