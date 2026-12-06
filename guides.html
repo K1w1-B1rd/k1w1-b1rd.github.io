@@ -1,231 +1,566 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Памятки ОГЭ · Просто математика</title><link rel="stylesheet" href="style.css">
-<style>
-.guide-nav a{min-width:42px;text-align:center;text-decoration:none}
-.guide-nav a[aria-current]{background:#5135a3;color:white;border-color:#5135a3}
-.guide{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.guide[hidden]{display:none}
-.guide-head{background:#eee5ff;padding:clamp(18px,4vw,36px);border-bottom:1px solid var(--line)}
-.guide-head h2{font-size:clamp(1.7rem,4vw,2.65rem);letter-spacing:-.04em;margin:8px 0}
-.guide-head p,.guide-content p{margin:0}
-.tag{color:var(--purple);font-weight:750;font-size:.95rem}
-.guide-content{padding:clamp(18px,4vw,32px);display:grid;gap:15px}
-.guide-content h3{margin:0 0 7px;font-size:1.04rem}
-.guide-content ol{padding-left:1.6em;margin:0;display:grid;gap:9px}
-.guide-content li{padding-left:5px}
-.guide-content li::marker{font-weight:bold;color:var(--purple)}
-.example,.warning{padding:14px 16px;border-radius:10px;overflow-wrap:anywhere}
-.example{background:#e8f5ed;color:#153d2a}
-.warning{background:#fff1df;color:#603718}
-.guide-controls{display:flex;justify-content:flex-end;margin-bottom:12px}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Тематические памятки ОГЭ · Просто математика</title><style>:root{color-scheme:light;--text:#211b36;--muted:#665d79;--purple:#5135a3;--line:#e4def0;--soft:#f6f3fb;--paper:#fff;--sidebar:#221a38}
+*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh;background:var(--soft);color:var(--text);font:1rem/1.5 "Segoe UI",system-ui,sans-serif}
+a{color:inherit}button,input,select{font:inherit}button,select{cursor:pointer}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #9a76ed;outline-offset:3px}
+.sidebar{background:var(--sidebar);color:#fff;padding:32px 22px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{font-size:1.28rem;font-weight:750;line-height:1.15;display:flex;gap:12px;align-items:center;text-decoration:none}.mark{background:#d9c8ff;color:#2c1e49;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;font:700 1.65rem Georgia}.side-label{margin:48px 0 12px;color:#c9badd;font-size:.81rem;letter-spacing:.08em;font-weight:700}
+nav{display:grid;gap:7px}nav a{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-radius:8px;text-decoration:none;color:#eee8fa;font-weight:550}nav a[aria-current],nav a:hover{background:#40305e}#nav-count{font-size:.84rem;padding:1px 8px;background:#d9c8ff;color:#302046;border-radius:20px}.author{margin-top:auto;padding-top:35px}.author small{display:block;color:#c9badd;font-size:.86rem}
+main{width:100%;max-width:1280px;padding:38px clamp(18px,4vw,60px);min-width:0}.hero{background:#e8ddff;padding:clamp(20px,4vw,37px);border:1px solid #dfd1f6;border-radius:22px;margin-bottom:24px}.hero h1{font-size:clamp(1.95rem,4vw,3.35rem);line-height:1.05;letter-spacing:-.055em;margin:0 0 12px}.hero p{margin:0;color:#51446f}.panel,.task,.variant{background:var(--paper);border:1px solid var(--line);border-radius:16px}.panel{padding:18px;margin-bottom:22px}h2{font-size:1.24rem;line-height:1.2;margin:0 0 12px}.numbers{display:flex;flex-wrap:wrap;gap:7px}.numbers button,.btn{border:1px solid #dcd4ed;border-radius:9px;background:#fff;color:var(--purple);padding:8px 13px;font-weight:650;min-height:42px}.numbers button[aria-pressed=true],.primary{background:var(--purple);color:#fff;border-color:var(--purple)}.numbers button:hover:not([aria-pressed=true]),.btn:hover:not(.primary){background:#f0e9fb}.filters{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(180px,1fr);gap:14px;margin-top:16px}.filters label{font-size:.9rem;font-weight:650}.filters input,.filters select{display:block;margin-top:5px;width:100%;padding:9px 10px;border:1px solid #dcd4ed;border-radius:8px;background:white;color:var(--text);min-height:44px}.filters select{overflow:hidden;text-overflow:ellipsis}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar h2{margin:0}.muted{color:var(--muted);font-size:.9rem}.task{padding:clamp(15px,3vw,24px);margin:0 0 12px}.task-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.code{font-weight:750;color:#5a4785;font-size:.9rem}.task-body{font:1.04rem/1.56 Georgia,serif;overflow:auto;display:flow-root}.task-body p{margin:6px 0}.task-body table{max-width:100%;border-spacing:0}.task-body table[align=right]{float:right;margin:4px 0 8px 12px}.task-body table[border="1"]{border-collapse:collapse}.task-body table[border="1"] td,.task-body table[border="1"] th{border:1px solid #9b91ad;padding:4px 6px}.task-body img{max-width:100%;height:auto;vertical-align:middle}.task-body .hint{font-weight:bold}.task-body .submit-outblock td.varinats-block>a+br,.task-body .submit-outblock td.varinats-block>br:last-child{display:none}.condition{background:#f5f0ff;border-radius:12px;padding:14px;margin-bottom:14px}.condition summary{font-weight:700;cursor:pointer}.condition .task-body{margin-top:10px}.pages{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:22px}.variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:13px}.variant{padding:17px}.variant a{display:inline-block;text-decoration:none}.variant p{margin:0 0 12px}.empty{padding:25px;border:1px dashed #bfb3d5;border-radius:14px;background:white}.empty p{margin:0 0 12px}footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.86rem;color:var(--muted)}
+#print-work,#status{display:none}#status.visible{display:block;position:fixed;right:18px;bottom:18px;background:var(--sidebar);color:#fff;padding:10px 15px;border-radius:10px;z-index:5;max-width:calc(100% - 36px)}
+@media(max-width:720px){body{display:block}.sidebar{position:static;height:auto;padding:16px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}.brand{font-size:1.1rem}.side-label,.author{display:none}nav{display:flex;flex-wrap:wrap;gap:3px}nav a{padding:7px 8px;font-size:.88rem}main{padding-top:18px}.filters{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:16mm}body{display:block;background:white}.sidebar,main,#status{display:none!important}#print-work{display:block!important}.task{border:0;border-top:1px solid #aaa;border-radius:0;padding:10px 0;break-inside:avoid}.task-body{overflow:visible}.condition{background:white;padding:0}.code{color:#222}a{text-decoration:none}.print-author{font-size:10pt}.print-title{font-size:22pt}}
+.homework-panel .filters{margin-top:0}.homework-note{margin:12px 0 0}.homework-header .toolbar{margin:0 0 12px}.homework-header p{margin:5px 0 0}.hw-choose{display:flex;gap:8px;align-items:center;font-size:.9rem;font-weight:650}.hw-choose select{padding:7px 10px;border:1px solid #dcd4ed;border-radius:8px;background:white;color:var(--text);min-height:40px}
+
+[hidden]{display:none!important}.guides-layout{display:grid;grid-template-columns:minmax(205px,.54fr) minmax(0,1.46fr);gap:22px;align-items:start}
+.finder{padding:16px;background:#fff;border:1px solid var(--line);border-radius:16px}.finder label{display:block;font-weight:650;font-size:.88rem;margin-bottom:10px}
+.finder select,.finder input{width:100%;margin-top:4px;padding:8px 9px;border:1px solid #dcd4ed;border-radius:8px;background:white;color:#211b36;min-height:42px}
+.topic-list{display:grid;gap:6px;max-height:58vh;overflow:auto;padding:2px}.topic-list a{display:block;padding:8px 9px;line-height:1.28;text-decoration:none;border:1px solid transparent;border-radius:8px}
+.topic-list a:hover{background:#f6f1ff}.topic-list a[aria-current]{background:#e8ddff;border-color:#d7c6f7;font-weight:700}
+.topic-list small{display:block;color:#544273;margin-top:3px}.sheet-actions{display:flex;justify-content:flex-end;margin-bottom:10px}
+.sheet{padding:clamp(12px,3vw,24px);background:#f3f8ff;background-image:linear-gradient(#dbe8fa 1px,transparent 1px),linear-gradient(90deg,#dbe8fa 1px,transparent 1px);background-size:16px 16px;border:1px solid #cbd9ee;border-radius:18px;color:#192d4b;overflow:hidden}
+.sheet header{background:#22449a;border-left:7px solid #ffcc50;border-radius:13px;color:#fff;padding:14px 18px;margin-bottom:14px}
+.sheet header h2{margin:4px 0 0;font-size:clamp(1.38rem,3vw,2rem);line-height:1.15}.overline{font-size:.86rem;color:#deecff}
+.sheet section{--accent:#278454;background:#fff;border:2px solid var(--accent);border-radius:10px;padding:10px 13px;margin:9px 0}
+.sheet .question{--accent:#ba6b18}.sheet .solution{--accent:#2468af}.sheet .warning{--accent:#ad4743}
+.sheet h3{margin:0 0 6px;font-size:.92rem;color:var(--accent);letter-spacing:.015em}
+.sheet p{margin:0}.sheet ol{margin:0;padding-left:1.3em;display:grid;gap:5px}.sheet li::marker{font-weight:750;color:#2468af}
+.sheet .answer{margin-top:8px;background:#e8f5ed;color:#173b29;padding:7px 9px;border-radius:7px}.sheet .answer strong{margin-right:5px}
+.sheet figure{margin:8px auto 0;max-width:330px}.sheet svg{width:100%;max-height:158px;display:block;font:700 12px system-ui}.sheet figcaption{text-align:center;color:#55637e;font-size:.78rem}
+.sheet-credit{font-size:.79rem;margin-top:10px;color:#37485f}
+@media(max-width:850px){.guides-layout{grid-template-columns:1fr}.topic-list{max-height:210px}}
 @media print{
+@page{size:A4;margin:13mm}
 body main{display:block!important;max-width:none;padding:0}
-body .sidebar,main .hero,.guide-controls,.main-controls,main footer{display:none!important}
-.guide{border:0}.guide-head,.guide-content{padding:10px}.guide-head h2{font-size:25px}
-.guide-content{display:block}.guide-content section,.example,.warning{margin-bottom:13px;break-inside:avoid}
-.example,.warning,.guide-head{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sidebar,.hero,.finder,.sheet-actions,main footer{display:none!important}
+.guides-layout{display:block}
+.sheet{font-size:10.4pt;line-height:1.38;border:1px solid #cbd9ee;padding:5mm;break-inside:avoid}
+.sheet header{padding:9px 13px;margin-bottom:8px}.sheet header h2{font-size:19pt}
+.sheet section{padding:6px 10px;margin:6px 0;break-inside:avoid}.sheet svg{max-height:37mm}
+.sheet,.sheet *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-</style></head>
-<body><aside class="sidebar">
+</style></head><body><aside class="sidebar">
 <a class="brand" href="index.html"><span class="mark" aria-hidden="true">π</span><span>Просто<br>математика</span></a>
 <p class="side-label">МАТЕМАТИКА · ОГЭ</p><nav aria-label="Разделы сайта">
 <a href="index.html#bank">Банк заданий</a><a href="index.html#homework">Домашние задания</a>
 <a href="guides.html" aria-current="page">Памятки</a><a href="index.html#collection">Моя подборка</a><a href="index.html#variants">Пробники</a></nav>
 <div class="author"><a href="https://t.me/prostomatematikka">Виктория Лемнару</a><small>Telegram</small></div>
-</aside><main><header class="hero"><h1>Памятки по ОГЭ</h1><p>Алгоритмы, примеры и типичные ошибки по заданиям 1–25.</p></header>
-<section class="panel main-controls"><h2>Выбери номер задания</h2><div class="numbers guide-nav"><a href="#n1" title="Читаем схему и таблицу" aria-label="Задание 1: Читаем схему и таблицу">1</a><a href="#n2" title="Измеряем по плану" aria-label="Задание 2: Измеряем по плану">2</a><a href="#n3" title="Вычисляем величину" aria-label="Задание 3: Вычисляем величину">3</a><a href="#n4" title="Сравниваем величины" aria-label="Задание 4: Сравниваем величины">4</a><a href="#n5" title="Выбираем вариант по условиям" aria-label="Задание 5: Выбираем вариант по условиям">5</a><a href="#n6" title="Числовые выражения" aria-label="Задание 6: Числовые выражения">6</a><a href="#n7" title="Координатная прямая" aria-label="Задание 7: Координатная прямая">7</a><a href="#n8" title="Степени, корни и выражения" aria-label="Задание 8: Степени, корни и выражения">8</a><a href="#n9" title="Уравнения" aria-label="Задание 9: Уравнения">9</a><a href="#n10" title="Вероятность" aria-label="Задание 10: Вероятность">10</a><a href="#n11" title="Графики функций" aria-label="Задание 11: Графики функций">11</a><a href="#n12" title="Расчёты по формуле" aria-label="Задание 12: Расчёты по формуле">12</a><a href="#n13" title="Неравенства" aria-label="Задание 13: Неравенства">13</a><a href="#n14" title="Последовательности и прогрессии" aria-label="Задание 14: Последовательности и прогрессии">14</a><a href="#n15" title="Треугольники" aria-label="Задание 15: Треугольники">15</a><a href="#n16" title="Окружность и круг" aria-label="Задание 16: Окружность и круг">16</a><a href="#n17" title="Четырёхугольники" aria-label="Задание 17: Четырёхугольники">17</a><a href="#n18" title="Геометрия на клетках" aria-label="Задание 18: Геометрия на клетках">18</a><a href="#n19" title="Геометрические утверждения" aria-label="Задание 19: Геометрические утверждения">19</a><a href="#n20" title="Алгебра с развёрнутым ответом" aria-label="Задание 20: Алгебра с развёрнутым ответом">20</a><a href="#n21" title="Текстовая задача" aria-label="Задание 21: Текстовая задача">21</a><a href="#n22" title="Построение графика" aria-label="Задание 22: Построение графика">22</a><a href="#n23" title="Геометрическая задача на вычисление" aria-label="Задание 23: Геометрическая задача на вычисление">23</a><a href="#n24" title="Доказательство" aria-label="Задание 24: Доказательство">24</a><a href="#n25" title="Сложная геометрия" aria-label="Задание 25: Сложная геометрия">25</a></div>
-<p class="muted">В практическом блоке № 1–5 все вопросы связаны общим условием. Расчёты и их порядок зависят от сюжета и конкретного вопроса.</p></section>
-<div class="guide-controls"><button class="btn primary" id="print-guide">Сохранить PDF</button></div>
-
-<article class="guide" id="n1" >
-<header class="guide-head"><span class="tag">Задание № 1</span><h2>Читаем схему и таблицу</h2><p>Практика: ищем нужный объект</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Подчеркни, какие объекты или характеристики нужно найти и в каком порядке.</li><li>Сопоставь подписи, обозначения на плане и подсказки из текста.</li><li>Перенеси номера в ответ в порядке вопроса, а не в порядке на рисунке.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>В таблице просят коды объектов «гараж, дом, баня». На плане гараж — 4, дом — 1, баня — 7. Ответ: 417.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Если спрашивают про шины, листы бумаги или тарифы, ищи нужную строку и столбец. Номер объекта и его размер — разные данные.</p></div>
-</div></article>
-<article class="guide" id="n2" hidden>
-<header class="guide-head"><span class="tag">Задание № 2</span><h2>Измеряем по плану</h2><p>Практика: длина и масштаб</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Определи, какой именно отрезок или путь нужно измерить.</li><li>Посчитай клетки или шаги шкалы. Если путь состоит из нескольких прямых участков, сложи их длины.</li><li>Переведи расстояние в единицы, указанные в вопросе.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Одна клетка соответствует 2 м. Дорожка идёт 3 клетки вправо и 4 вверх. По дорожке: (3 + 4) · 2 = 14 м. По прямой: √(3² + 4²) · 2 = 10 м.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Проверь, требуется длина маршрута или расстояние по прямой. В других сюжетах вместо масштаба может понадобиться формула из условия.</p></div>
-</div></article>
-<article class="guide" id="n3" hidden>
-<header class="guide-head"><span class="tag">Задание № 3</span><h2>Вычисляем величину</h2><p>Практика: площади, размеры и другие расчёты</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Выпиши искомую величину и значения, от которых она зависит.</li><li>Если фигура сложная, раздели её на простые части. Если дана таблица, возьми параметры из одной и той же строки.</li><li>Подставь числа в формулу и проверь единицы измерения.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Площадка занимает 4 × 3 клетки, сторона клетки 2 м. Площадь: 12 · 2² = 48 м².</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>При вычислении площади масштаб возводится в квадрат. Для периметра умножай на масштаб только один раз.</p></div>
-</div></article>
-<article class="guide" id="n4" hidden>
-<header class="guide-head"><span class="tag">Задание № 4</span><h2>Сравниваем величины</h2><p>Практика: проценты и отношения</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Найди начальное и новое значения. Приведи их к одним единицам.</li><li>Для изменения в процентах вычисли (новое − начальное) / начальное · 100%.</li><li>Если спрашивают долю от целого, раздели часть на целое. Если «во сколько раз», найди отношение без умножения на 100%.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Размер вырос с 40 до 46 см. Прирост: (46 − 40) / 40 · 100% = 15%.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>В знаменателе при сравнении с первоначальной величиной стоит именно первоначальное значение.</p></div>
-</div></article>
-<article class="guide" id="n5" hidden>
-<header class="guide-head"><span class="tag">Задание № 5</span><h2>Выбираем вариант по условиям</h2><p>Практика: стоимость, расход и ограничения</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Выпиши ограничения и исключи варианты, которые им не соответствуют.</li><li>Для каждого оставшегося варианта посчитай итоговую величину. Учитывай упаковки, надбавки и фиксированные платежи.</li><li>Сравни результаты или выполни нужный расчёт по выбранной строке.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Нужно 23 м² покрытия. В упаковке 4 м², цена 720 ₽, доставка 450 ₽. Нужно 6 упаковок. Итого 6 · 720 + 450 = 4 770 ₽.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>При покупке целых упаковок округляй вверх. В блоке № 1–5 тип операции определяется вопросом и может меняться от варианта к варианту.</p></div>
-</div></article>
-<article class="guide" id="n6" hidden>
-<header class="guide-head"><span class="tag">Задание № 6</span><h2>Числовые выражения</h2><p>Дроби и порядок действий</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Начни со скобок, затем выполни степени, умножение и деление, сложение и вычитание.</li><li>При сложении дробей приведи их к общему знаменателю. Деление на дробь замени умножением на обратную.</li><li>Сокращай общие множители до умножения и проверь знак результата.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>3/4 − 1/2 · 2/3 = 3/4 − 1/3 = 9/12 − 4/12 = 5/12.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Отдельные слагаемые сокращать нельзя. В записи ответа соблюдай формат, заданный условием.</p></div>
-</div></article>
-<article class="guide" id="n7" hidden>
-<header class="guide-head"><span class="tag">Задание № 7</span><h2>Координатная прямая</h2><p>Сравнение чисел и интервалы</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Найди ноль и определяй цену деления по двум подписанным отметкам.</li><li>На прямой правее находится большее число. Отрицательные сравнивай с учётом знака.</li><li>Для корней сравнивай с квадратами соседних неотрицательных целых. Проверь, включены ли концы отрезка.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>9 &lt; 13 &lt; 16, значит 3 &lt; √13 &lt; 4. Число принадлежит отрезку [3; 4].</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Между −3 и −1 правее находится −1. Круглая скобка означает, что граница не входит в промежуток.</p></div>
-</div></article>
-<article class="guide" id="n8" hidden>
-<header class="guide-head"><span class="tag">Задание № 8</span><h2>Степени, корни и выражения</h2><p>Преобразования</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Для одинаковых оснований при умножении сложи показатели, при делении вычти. В степени степени перемножь показатели.</li><li>Вынеси из-под корня полный квадрат и приведи подобные слагаемые.</li><li>Проверь допустимые значения переменных, особенно под корнем и в знаменателе.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>√72 − √18 = 6√2 − 3√2 = 3√2.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>√(a²) = |a|. Правило степеней при делении требует ненулевого основания.</p></div>
-</div></article>
-<article class="guide" id="n9" hidden>
-<header class="guide-head"><span class="tag">Задание № 9</span><h2>Уравнения</h2><p>Линейные и квадратные</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Раскрой скобки и перенеси слагаемые. У дробного уравнения выпиши ограничения.</li><li>Линейное сведи к ax = b. В квадратном попробуй разложение на множители или формулу через D = b² − 4ac.</li><li>Проверь корни и перечитай, что требуется записать, например меньший корень.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>x² − 5x + 6 = 0 ⇔ (x − 2)(x − 3) = 0. Корни 2 и 3. Меньший — 2.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Умножая на выражение с переменной, учитывай, при каких x оно равно нулю.</p></div>
-</div></article>
-<article class="guide" id="n10" hidden>
-<header class="guide-head"><span class="tag">Задание № 10</span><h2>Вероятность</h2><p>Благоприятные исходы</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Уточни, какой исход считается благоприятным.</li><li>Если элементарные исходы равновозможны, раздели число благоприятных на общее число исходов.</li><li>Для события «хотя бы один» часто проще посчитать вероятность противоположного события и вычесть её из 1.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>В коробке 4 красных и 6 синих шаров. Вероятность вытянуть синий шар равна 6/10 = 0,6.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Вероятность лежит от 0 до 1. При выборе без возвращения состав исходов меняется после первого выбора.</p></div>
-</div></article>
-<article class="guide" id="n11" hidden>
-<header class="guide-head"><span class="tag">Задание № 11</span><h2>Графики функций</h2><p>Как сопоставить график и формулу</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Определи вид графика: прямая, парабола или гипербола.</li><li>У прямой y = kx + b проверь наклон и пересечение с осью Oy. У параболы проверь направление ветвей и вершину.</li><li>Если осталось две формулы, подставь координаты точки, хорошо читаемой на графике.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Прямая проходит через (0; 2) и (2; 6). Тогда b = 2, k = (6 − 2)/(2 − 0) = 2. Формула: y = 2x + 2.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Читай масштаб по делениям. Пересечение с Ox даёт ноль функции, а с Oy — значение при x = 0.</p></div>
-</div></article>
-<article class="guide" id="n12" hidden>
-<header class="guide-head"><span class="tag">Задание № 12</span><h2>Расчёты по формуле</h2><p>Подстановка и выражение переменной</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Выпиши значения и приведи единицы к тем, что используются в формуле.</li><li>Подставь числа. Если неизвестная в знаменателе, избавься от дроби умножением с учётом ограничений.</li><li>Вычисли и проверь единицы ответа.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>s = vt. При s = 180 км и t = 2,5 ч получаем v = 180 / 2,5 = 72 км/ч.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Если подставляешь отрицательное число в степень, обрами его скобками.</p></div>
-</div></article>
-<article class="guide" id="n13" hidden>
-<header class="guide-head"><span class="tag">Задание № 13</span><h2>Неравенства</h2><p>Знаки и промежутки</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Реши линейное неравенство, как уравнение, меняя знак при умножении или делении на отрицательное число.</li><li>Для квадратного неравенства отметь корни и проверь знаки на интервалах.</li><li>Сверь направление штриховки и вид границ с вариантами ответа.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>−3x + 6 &gt; 0 ⇔ −3x &gt; −6 ⇔ x &lt; 2. На прямой выколотая точка 2 и луч влево.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>При нестрогом знаке в решение входят нули выражения, если они допустимы.</p></div>
-</div></article>
-<article class="guide" id="n14" hidden>
-<header class="guide-head"><span class="tag">Задание № 14</span><h2>Последовательности и прогрессии</h2><p>Разность, знаменатель и сумма</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Если соседние члены отличаются на постоянное d, используй aₙ = a₁ + (n − 1)d.</li><li>Если каждый следующий член получается умножением на q, используй bₙ = b₁ · qⁿ⁻¹.</li><li>Для суммы арифметической прогрессии используй Sₙ = n(a₁ + aₙ)/2. Для геометрической при q ≠ 1: Sₙ = b₁(qⁿ − 1)/(q − 1), а при q = 1: Sₙ = nb₁.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Первый ряд имеет 12 мест, каждый следующий на 3 больше. В 5-м ряду 12 + 4 · 3 = 24 места, в первых пяти — 5(12 + 24)/2 = 90.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Между первым и пятым членами четыре перехода. Рост на 10% за шаг соответствует множителю 1,1.</p></div>
-</div></article>
-<article class="guide" id="n15" hidden>
-<header class="guide-head"><span class="tag">Задание № 15</span><h2>Треугольники</h2><p>Углы, стороны, площадь</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Отметь известные стороны и углы. Ищи равные стороны, параллельность или прямой угол.</li><li>Используй сумму углов 180°, а в прямоугольном треугольнике — теорему Пифагора или тригонометрическое отношение.</li><li>Для площади используй половину произведения стороны на высоту к ней.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Катеты 6 и 8. Гипотенуза √(6² + 8²) = 10, площадь 6 · 8 / 2 = 24.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Высоту выбирай к той же стороне, которую берёшь за основание в формуле площади.</p></div>
-</div></article>
-<article class="guide" id="n16" hidden>
-<header class="guide-head"><span class="tag">Задание № 16</span><h2>Окружность и круг</h2><p>Углы, хорды и касательные</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Определи, где вершина угла: в центре или на окружности.</li><li>Вписанный угол равен половине градусной меры дуги, на которую опирается. Радиус перпендикулярен касательной в точке касания.</li><li>Для длин и площадей проверь, дан радиус или диаметр: d = 2R, C = 2πR, S = πR².</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Малая дуга AB равна 100°. Если C лежит на большой дуге AB, то ∠ACB = 100° / 2 = 50°.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Бери дугу, которая не содержит вершину вписанного угла. Угол, опирающийся на диаметр, равен 90°.</p></div>
-</div></article>
-<article class="guide" id="n17" hidden>
-<header class="guide-head"><span class="tag">Задание № 17</span><h2>Четырёхугольники</h2><p>Свойства и площади</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Определи фигуру и отметь только те свойства, которые следуют из её определения или условия.</li><li>Для параллелограмма S = ah, для трапеции S = (a + b)h/2, для ромба S = d₁d₂/2.</li><li>При необходимости проведи высоту или диагональ и вычисли недостающую величину в треугольнике.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Основания трапеции 8 и 14, высота 5. Площадь: (8 + 14) · 5 / 2 = 55.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>У трапеции в формулу входят параллельные стороны. Диагонали произвольного параллелограмма не обязательно равны.</p></div>
-</div></article>
-<article class="guide" id="n18" hidden>
-<header class="guide-head"><span class="tag">Задание № 18</span><h2>Геометрия на клетках</h2><p>Длины, площади и углы</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Отсчитай координатные смещения по горизонтали и вертикали.</li><li>Длину наклонного отрезка вычисли по Пифагору. Площадь можно найти, дополнив фигуру до прямоугольника и вычтя лишнее.</li><li>Для тангенса острого угла в прямоугольном треугольнике раздели противолежащий катет на прилежащий.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Между точками 3 клетки по горизонтали и 4 по вертикали. При стороне клетки 1 длина равна √(3² + 4²) = 5.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Наклонную сторону нельзя измерять числом пересечённых клеток. Для высоты сначала проверь перпендикулярность.</p></div>
-</div></article>
-<article class="guide" id="n19" hidden>
-<header class="guide-head"><span class="tag">Задание № 19</span><h2>Геометрические утверждения</h2><p>Теорема или контрпример</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Читай каждое утверждение отдельно. Обрати внимание на «любой», «всегда» и «только».</li><li>Подбери теорему для верного утверждения или найди один контрпример для неверного.</li><li>Запиши номера верных или неверных утверждений — смотри, что именно спрашивают.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>«У любого ромба диагонали равны» — неверно. Ромб со стороной 5 может иметь диагонали 6 и 8: половины диагоналей 3 и 4 дают сторону 5.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Утверждение и обратное к нему проверяй отдельно. Один подходящий рисунок не доказывает утверждение для всех фигур.</p></div>
-</div></article>
-<article class="guide" id="n20" hidden>
-<header class="guide-head"><span class="tag">Задание № 20</span><h2>Алгебра с развёрнутым ответом</h2><p>Уравнения, системы, неравенства</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Выпиши ограничения и выбери метод: разложение, замена переменной, подстановка или метод интервалов.</li><li>Записывай преобразования. В методе интервалов отметь нули числителя и знаменателя и проверь знак между ними.</li><li>Вернись к исходной переменной, исключи недопустимые значения, запиши ответ.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>(x − 1)/(x + 2) ≥ 0. Точки −2 и 1 делят прямую на три интервала. Знаки слева направо: +, −, +. Ответ: x ∈ (−∞; −2) ∪ [1; +∞).</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Ноль знаменателя выколот при любом знаке. Нельзя умножать неравенство на выражение неизвестного знака без разбора случаев.</p></div>
-</div></article>
-<article class="guide" id="n21" hidden>
-<header class="guide-head"><span class="tag">Задание № 21</span><h2>Текстовая задача</h2><p>Модель, решение, проверка</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Обозначь неизвестное и подпиши единицы. Составь таблицу или схему для каждой части условия.</li><li>В движении используй s = vt. В работе — выполненный объём равен производительности, умноженной на время.</li><li>Составь уравнение, реши его и отбери корни, которые подходят по смыслу.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Поездка 60 км со скоростью x занимает на 1 ч больше, чем со скоростью x + 10. Уравнение 60/x − 60/(x + 10) = 1 при x &gt; 0. Получаем x² + 10x − 600 = 0, откуда x = 20 км/ч.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Перечитай, что нужно найти: скорость, время или разницу. Проверяй положительность величин и единицы.</p></div>
-</div></article>
-<article class="guide" id="n22" hidden>
-<header class="guide-head"><span class="tag">Задание № 22</span><h2>Построение графика</h2><p>Ветви, выколотые точки и параметр</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Начни с области определения. При модуле разбей ось по точкам, где подмодульное выражение меняет знак.</li><li>Построй каждую ветвь на её промежутке и отметь выколотые точки.</li><li>Если нужно число пересечений с прямой y = m, мысленно двигай горизонталь и проверь пограничные значения.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>y = (x² − 1)/(x − 1) = x + 1 при x ≠ 1. Это прямая с выколотой точкой (1; 2). При m = 2 пересечений нет, при остальных m — одно.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Сокращение дроби упрощает формулу, но не возвращает точки, исключённые исходным знаменателем.</p></div>
-</div></article>
-<article class="guide" id="n23" hidden>
-<header class="guide-head"><span class="tag">Задание № 23</span><h2>Геометрическая задача на вычисление</h2><p>Цепочка от данных к ответу</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Сделай чертёж и отметь данные. Назови величину, которая нужна для последней формулы.</li><li>Ищи прямоугольный треугольник, подобие, равенство или связь площадей. Проведи вспомогательную линию, если она создаёт такую связь.</li><li>Поясни, почему применима каждая формула, и укажи единицы.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Равнобедренный треугольник со сторонами 13, 13 и основанием 10. Высота делит основание пополам. h = √(13² − 5²) = 12. Площадь 10 · 12 / 2 = 60.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Высота делит сторону пополам в этом примере из-за равнобедренности. Для произвольного треугольника такое утверждение требует обоснования.</p></div>
-</div></article>
-<article class="guide" id="n24" hidden>
-<header class="guide-head"><span class="tag">Задание № 24</span><h2>Доказательство</h2><p>От условия к выводу</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Выпиши, что дано и что нужно доказать. Подбери признак или теорему, из которой следует вывод.</li><li>Отметь равные отрезки и углы. Для каждого равенства укажи причину.</li><li>Запиши итоговую цепочку так, чтобы чертёж помогал читать решение, но не заменял его.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>Дано: AB = AC, M — середина BC. Треугольники ABM и ACM равны по трём сторонам: AB = AC, BM = CM, AM общая. Поэтому ∠BAM = ∠MAC, то есть AM — биссектриса.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Фраза «видно на рисунке» не обосновывает равенство, параллельность или перпендикулярность.</p></div>
-</div></article>
-<article class="guide" id="n25" hidden>
-<header class="guide-head"><span class="tag">Задание № 25</span><h2>Сложная геометрия</h2><p>Вспомогательное построение и несколько связей</p></header>
-<div class="guide-content">
-<section><h3>Как решать</h3><ol><li>Начни с искомой величины. Запиши две формулы или теоремы, которые могли бы её связать с условиями.</li><li>Попробуй провести высоту, радиус или диагональ. Для подобия явно укажи пары равных углов и соответствующие стороны.</li><li>При необходимости введи переменную, получи два выражения для одной величины и приравняй их.</li></ol></section>
-<div class="example"><h3>Пример</h3><p>В прямоугольном треугольнике высота к гипотенузе делит её на отрезки 4 и 9. Малые треугольники подобны по двум углам. Отсюда 4/h = h/9, значит h = 6.</p></div>
-<div class="warning"><h3>Проверь себя</h3><p>Проверь соответствие сторон в пропорции. Для длины после решения уравнения берут положительный корень.</p></div>
-</div></article>
-<footer><span>Структура ОГЭ 2027</span><a href="https://fipi.ru/oge/demoversii-specifikacii-kodifikatory">Демоверсия и спецификация ФИПИ</a><a href="https://t.me/prostomatematikka">Telegram</a></footer>
+</aside><main>
+<header class="hero"><h1>Памятки по ОГЭ</h1><p>Выбери тему или номер. В каждой памятке — правило, задача и решение по шагам.</p></header>
+<div class="guides-layout">
+<aside class="finder" aria-label="Выбор памятки">
+<label>Раздел<select id="category"><option value="">Все разделы</option></select></label>
+<label>Номер ОГЭ<select id="number"><option value="">Все номера</option></select></label>
+<label>Поиск по теме<input type="search" id="query" placeholder="Например, биссектриса"></label>
+<div id="topic-list" class="topic-list"></div></aside>
+<div><div class="sheet-actions"><button class="btn primary" id="print-guide">Сохранить PDF</button></div><div id="sheets"><article class="sheet" id="t01" hidden>
+<header><div class="overline">Практика · ОГЭ № 1</div><h2>Условные обозначения на плане</h2></header>
+<section class="rule"><h3>Правило</h3><p>Сначала прочитай легенду, затем соотнеси объекты с номерами. Ответ записывай в порядке объектов из вопроса.</p></section>
+<section class="question"><h3>Задача</h3><p>На схеме дом отмечен 2, гараж — 5, баня — 7. Запиши коды в порядке «баня, дом, гараж».</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Баня → 7; дом → 2; гараж → 5.</li><li>Переносим цифры в заданном порядке: 725.</li></ol><p class="answer"><strong>Ответ</strong> 725</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Порядок цифр берём из задания.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t02" hidden>
+<header><div class="overline">Практика · ОГЭ № 1, 3</div><h2>Как читать таблицу</h2></header>
+<section class="rule"><h3>Правило</h3><p>Выбирай строку по одному параметру, столбец — по другому. Нужное число стоит на их пересечении.</p></section>
+<section class="question"><h3>Задача</h3><p>В строке «Тариф А» указано: 300 минут, 15 ГБ, 450 ₽. В «Тарифе Б»: 500 минут, 20 ГБ, 580 ₽. Сколько гигабайт в тарифе Б?</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Находим строку «Тариф Б».</li><li>Смотрим значение для гигабайт: 20.</li></ol><p class="answer"><strong>Ответ</strong> 20 ГБ</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Не перепутай включённый объём с ценой.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t03" hidden>
+<header><div class="overline">Практика · ОГЭ № 2</div><h2>Масштаб и маршрут</h2></header>
+<section class="rule"><h3>Правило</h3><p>Реальная длина = число клеток × длина стороны клетки. Маршрут по дорожке и расстояние по прямой считаются по-разному.</p></section>
+<section class="question"><h3>Задача</h3><p>На плане до школы 3 клетки вправо и 4 вверх. Сторона клетки — 20 м. Найди длину пути по дорожке и по прямой.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Масштаб и маршрут: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><path d="M 75 10 L 75 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 95 10 L 95 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 115 10 L 115 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 135 10 L 135 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 155 10 L 155 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 175 10 L 175 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 195 10 L 195 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 215 10 L 215 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 10 L 235 10" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 30 L 235 30" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 50 L 235 50" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 70 L 235 70" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 90 L 235 90" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 110 L 235 110" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 130 L 235 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><polygon points="105,110 165,30 165,110" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M155 110 v-10 h10" stroke="#179452" fill="none"/><text x="96" y="122" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="175" y="28" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="134" y="127" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">3</text><text x="182" y="74" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">4</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>По дорожке: (3 + 4) · 20 = 140 м.</li><li>По прямой: √(3² + 4²) = 5 клеток.</li><li>Переводим: 5 · 20 = 100 м.</li></ol><p class="answer"><strong>Ответ</strong> 140 м по дорожке; 100 м по прямой</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>При расчёте площади множитель масштаба возводят в квадрат.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t04" hidden>
+<header><div class="overline">Практика · ОГЭ № 2, 3</div><h2>Размеры автомобильных шин</h2></header>
+<section class="rule"><h3>Правило</h3><p>В маркировке W/H R d высота боковины равна W · H/100 мм. Диаметр колеса = 2 высоты боковины + диаметр диска.</p></section>
+<section class="question"><h3>Задача</h3><p>Найди диаметр колеса с шиной 205/55 R16. Один дюйм равен 25,4 мм.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Высота боковины: 205 · 0,55 = 112,75 мм.</li><li>Диаметр диска: 16 · 25,4 = 406,4 мм.</li><li>Складываем: 406,4 + 2 · 112,75 = 631,9 мм.</li></ol><p class="answer"><strong>Ответ</strong> 631,9 мм</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Число 55 — процент от ширины. Буква R обозначает конструкцию шины.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t05" hidden>
+<header><div class="overline">Практика · ОГЭ № 3</div><h2>Площадь по плану</h2></header>
+<section class="rule"><h3>Правило</h3><p>Площадь участка можно разбить на сумму площадей неперекрывающихся фигур. Площадь клетки со стороной a равна a².</p></section>
+<section class="question"><h3>Задача</h3><p>Прямоугольник занимает 6 × 4 клетки, из него вырезан угол 2 × 1 клетку. Сторона клетки — 3 м.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Площадь по плану: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><path d="M 75 10 L 75 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 95 10 L 95 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 115 10 L 115 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 135 10 L 135 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 155 10 L 155 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 175 10 L 175 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 195 10 L 195 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 215 10 L 215 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 10 L 235 10" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 30 L 235 30" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 50 L 235 50" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 70 L 235 70" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 90 L 235 90" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 110 L 235 110" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 130 L 235 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><polygon points="95,30 215,30 215,110 95,110" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><polygon points="175,30 215,30 215,50 175,50" fill="#ffe1c1" stroke="#255397" stroke-width="2.8"/></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Полный прямоугольник: 6 · 4 = 24 клетки.</li><li>Вырез: 2 · 1 = 2 клетки. Осталось 22.</li><li>Площадь: 22 · 3² = 198 м².</li></ol><p class="answer"><strong>Ответ</strong> 198 м²</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Площадь клетки 9 м², а не 3 м².</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t06" hidden>
+<header><div class="overline">Практика · ОГЭ № 3</div><h2>Форматы листов бумаги</h2></header>
+<section class="rule"><h3>Правило</h3><p>Для перехода от Aₙ к следующему формату лист делят пополам вдоль длинной стороны, получая два листа вдвое меньшей площади.</p></section>
+<section class="question"><h3>Задача</h3><p>Какую долю площади A2 занимает A5?</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>От A2 до A5 три перехода.</li><li>На каждом шаге площадь делится на 2.</li><li>Доля равна 1/2³ = 1/8.</li></ol><p class="answer"><strong>Ответ</strong> 1/8</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Когда спрашивают длину конкретной стороны, используй размеры из условия и учитывай поворот листа.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t07" hidden>
+<header><div class="overline">Практика · ОГЭ № 4</div><h2>Процент изменения</h2></header>
+<section class="rule"><h3>Правило</h3><p>Изменение в процентах = (новое − исходное) / исходное · 100%.</p></section>
+<section class="question"><h3>Задача</h3><p>Длина выросла с 80 до 92 см. На сколько процентов она увеличилась?</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Прирост: 92 − 80 = 12 см.</li><li>Доля от исходной длины: 12/80 = 0,15.</li><li>Переводим в проценты: 15%.</li></ol><p class="answer"><strong>Ответ</strong> 15%</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>В знаменателе исходная величина 80, а не новая 92.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t08" hidden>
+<header><div class="overline">Практика · ОГЭ № 5</div><h2>Покупка упаковок</h2></header>
+<section class="rule"><h3>Правило</h3><p>Число упаковок округляй вверх. Считай итоговую стоимость с фиксированными платежами.</p></section>
+<section class="question"><h3>Задача</h3><p>Нужно 23 м² покрытия. В пачке 4 м², пачка стоит 720 ₽, доставка 450 ₽.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>23/4 = 5,75, значит берём 6 пачек.</li><li>6 · 720 = 4 320 ₽.</li><li>4 320 + 450 = 4 770 ₽.</li></ol><p class="answer"><strong>Ответ</strong> 4 770 ₽</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Пять пачек покроют только 20 м².</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t09" hidden>
+<header><div class="overline">Практика · ОГЭ № 5</div><h2>Сравнение тарифов</h2></header>
+<section class="rule"><h3>Правило</h3><p>Итог = фиксированная плата + доплата за превышение лимита.</p></section>
+<section class="question"><h3>Задача</h3><p>Нужно 420 минут. Тариф А: 300 минут за 350 ₽, сверх лимита 2 ₽/мин. Тариф Б: 500 минут за 560 ₽.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>В тарифе А сверх лимита 420 − 300 = 120 минут.</li><li>Итог А: 350 + 120 · 2 = 590 ₽. Итог Б: 560 ₽.</li><li>560 &lt; 590, экономия 30 ₽.</li></ol><p class="answer"><strong>Ответ</strong> Тариф Б</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Сравнивай итоговую сумму при нужном расходе.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t10" hidden>
+<header><div class="overline">Вычисления · ОГЭ № 6</div><h2>Сложение и вычитание дробей</h2></header>
+<section class="rule"><h3>Правило</h3><p>Приведи дроби к общему знаменателю. Складывай или вычитай числители.</p></section>
+<section class="question"><h3>Задача</h3><p>Вычисли 5/12 − 1/8.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Общий знаменатель для 12 и 8 — 24.</li><li>5/12 = 10/24; 1/8 = 3/24.</li><li>10/24 − 3/24 = 7/24.</li></ol><p class="answer"><strong>Ответ</strong> 7/24</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Домножай и числитель, и знаменатель.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t11" hidden>
+<header><div class="overline">Вычисления · ОГЭ № 6</div><h2>Умножение и деление дробей</h2></header>
+<section class="rule"><h3>Правило</h3><p>Умножай числители и знаменатели. При делении переворачивай делитель.</p></section>
+<section class="question"><h3>Задача</h3><p>Вычисли 9/14 : 3/7.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Заменяем деление: 9/14 · 7/3.</li><li>Сокращаем 9 и 3, 7 и 14.</li><li>Остаётся 3/2 = 1,5.</li></ol><p class="answer"><strong>Ответ</strong> 1,5</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Переворачивается только вторая дробь.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t12" hidden>
+<header><div class="overline">Вычисления · ОГЭ № 6</div><h2>Порядок действий и знаки</h2></header>
+<section class="rule"><h3>Правило</h3><p>Сначала скобки и степени, потом умножение и деление, потом сложение и вычитание. Действия одинакового приоритета выполняются слева направо.</p></section>
+<section class="question"><h3>Задача</h3><p>Вычисли 3 − 2 · (−4)² : 8.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>(−4)² = 16.</li><li>2 · 16 : 8 = 4.</li><li>3 − 4 = −1.</li></ol><p class="answer"><strong>Ответ</strong> −1</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Записи −4² и (−4)² дают разные результаты.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t13" hidden>
+<header><div class="overline">Вычисления · ОГЭ № 7</div><h2>Числа на координатной прямой</h2></header>
+<section class="rule"><h3>Правило</h3><p>Числа правее больше. Цена деления равна разности подписанных чисел, делённой на число промежутков между отметками.</p></section>
+<section class="question"><h3>Задача</h3><p>На прямой между −2 и 2 четыре равных промежутка. Точка A на одну отметку правее −2, B — на одну левее 2.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Числа на координатной прямой: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><path d="M 31 72 L 283 72" stroke="#2563a6" stroke-width="2.8" fill="none"/><path d="M275 67 l8 5-8 5" fill="none" stroke="#2563a6" stroke-width="2"/><path d="M 71 68 L 71 76" stroke="#2563a6" stroke-width="2.8" fill="none"/><text x="71" y="96" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">-2</text><path d="M 113 68 L 113 76" stroke="#2563a6" stroke-width="2.8" fill="none"/><text x="113" y="96" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">-1</text><path d="M 155 68 L 155 76" stroke="#2563a6" stroke-width="2.8" fill="none"/><text x="155" y="96" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">0</text><path d="M 197 68 L 197 76" stroke="#2563a6" stroke-width="2.8" fill="none"/><text x="197" y="96" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">1</text><path d="M 239 68 L 239 76" stroke="#2563a6" stroke-width="2.8" fill="none"/><text x="239" y="96" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">2</text><circle cx="113" cy="72" r="4.3" fill="#184e92" stroke="#184e92" stroke-width="2"/><circle cx="197" cy="72" r="4.3" fill="#184e92" stroke="#184e92" stroke-width="2"/><text x="113" y="59" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="197" y="59" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Цена деления: (2 − (−2))/4 = 1.</li><li>A = −2 + 1 = −1, B = 2 − 1 = 1.</li><li>Точка B правее точки A: −1 &lt; 1.</li></ol><p class="answer"><strong>Ответ</strong> A = −1; B = 1</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Считай промежутки между отметками, а не сами отметки.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t14" hidden>
+<header><div class="overline">Вычисления · ОГЭ № 7, 8</div><h2>Сравнение корней и дробей</h2></header>
+<section class="rule"><h3>Правило</h3><p>Неотрицательные числа сохраняют порядок при возведении в квадрат. Дроби можно привести к общему знаменателю.</p></section>
+<section class="question"><h3>Задача</h3><p>Между какими соседними целыми лежит √38? Что больше: 5/6 или 7/9?</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>36 &lt; 38 &lt; 49, значит 6 &lt; √38 &lt; 7.</li><li>5/6 = 15/18, 7/9 = 14/18.</li><li>15/18 &gt; 14/18, поэтому 5/6 &gt; 7/9.</li></ol><p class="answer"><strong>Ответ</strong> 6 и 7; 5/6 больше</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Сравнение квадратов напрямую применимо к неотрицательным числам.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t15" hidden>
+<header><div class="overline">Вычисления · ОГЭ № 8</div><h2>Свойства степеней</h2></header>
+<section class="rule"><h3>Правило</h3><p>При умножении степеней с равными основаниями показатели складываются, при делении — вычитаются. Степень степени: показатели перемножаются.</p></section>
+<section class="question"><h3>Задача</h3><p>Упрости (a²)³ · a⁻¹ / a² при a ≠ 0.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>(a²)³ = a⁶.</li><li>a⁶ · a⁻¹ = a⁵.</li><li>a⁵ / a² = a³.</li></ol><p class="answer"><strong>Ответ</strong> a³</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Отрицательная степень задаёт обратную величину, а не отрицательное значение.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t16" hidden>
+<header><div class="overline">Вычисления · ОГЭ № 8</div><h2>Квадратные корни</h2></header>
+<section class="rule"><h3>Правило</h3><p>Выноси из-под корня полный квадрат и складывай только подобные радикалы.</p></section>
+<section class="question"><h3>Задача</h3><p>Упрости √75 − √12.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>√75 = √(25 · 3) = 5√3.</li><li>√12 = √(4 · 3) = 2√3.</li><li>5√3 − 2√3 = 3√3.</li></ol><p class="answer"><strong>Ответ</strong> 3√3</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>√(a²) = ∣a∣.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t17" hidden>
+<header><div class="overline">Уравнения и алгебра · ОГЭ № 8, 20</div><h2>Формулы сокращённого умножения</h2></header>
+<section class="rule"><h3>Правило</h3><p>Разность квадратов: a² − b² = (a − b)(a + b). Квадраты суммы и разности содержат удвоенное произведение.</p></section>
+<section class="question"><h3>Задача</h3><p>Упрости (x² − 9)/(x − 3) и найди значение при x = 5.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>ОДЗ: x ≠ 3.</li><li>x² − 9 = (x − 3)(x + 3). После сокращения получаем x + 3.</li><li>При x = 5: 5 + 3 = 8.</li></ol><p class="answer"><strong>Ответ</strong> 8</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Сокращение не отменяет ОДЗ.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t18" hidden>
+<header><div class="overline">Уравнения и алгебра · ОГЭ № 9</div><h2>Линейное уравнение</h2></header>
+<section class="rule"><h3>Правило</h3><p>Раскрой скобки, собери слагаемые с x в одной части, числа — в другой. Раздели на коэффициент при x.</p></section>
+<section class="question"><h3>Задача</h3><p>Реши 3(x − 2) = 2x + 5.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Раскрываем скобки: 3x − 6 = 2x + 5.</li><li>Вычитаем 2x и прибавляем 6 в обеих частях: x = 11.</li><li>Проверка: 3 · 9 = 27 и 2 · 11 + 5 = 27.</li></ol><p class="answer"><strong>Ответ</strong> x = 11</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Знак каждого слагаемого при переносе меняется.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t19" hidden>
+<header><div class="overline">Уравнения и алгебра · ОГЭ № 9, 20</div><h2>Квадратное уравнение: дискриминант</h2></header>
+<section class="rule"><h3>Правило</h3><p>Для ax² + bx + c = 0, a ≠ 0: D = b² − 4ac. При D &gt; 0 два корня x = (−b ± √D)/(2a); при D = 0 один, при D &lt; 0 действительных корней нет.</p></section>
+<section class="question"><h3>Задача</h3><p>Реши 2x² − 7x + 3 = 0.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>a = 2, b = −7, c = 3. D = 49 − 24 = 25.</li><li>x₁ = (7 − 5)/4 = 1/2.</li><li>x₂ = (7 + 5)/4 = 3.</li></ol><p class="answer"><strong>Ответ</strong> 1/2 и 3</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Записывай b вместе со знаком.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t20" hidden>
+<header><div class="overline">Уравнения и алгебра · ОГЭ № 9, 20</div><h2>Неполное квадратное уравнение</h2></header>
+<section class="rule"><h3>Правило</h3><p>Вынеси общий множитель, если свободный член равен нулю. Произведение равно нулю, когда хотя бы один множитель равен нулю.</p></section>
+<section class="question"><h3>Задача</h3><p>Реши 3x² − 12x = 0.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Выносим 3x: 3x(x − 4) = 0.</li><li>Первая возможность: x = 0.</li><li>Вторая возможность: x − 4 = 0, то есть x = 4.</li></ol><p class="answer"><strong>Ответ</strong> 0 и 4</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>При делении обеих частей на x можно потерять корень 0.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t21" hidden>
+<header><div class="overline">Уравнения и алгебра · ОГЭ № 9, 20</div><h2>Дробно-рациональное уравнение</h2></header>
+<section class="rule"><h3>Правило</h3><p>Выпиши ОДЗ. Умножь обе части на общий знаменатель и проверь найденные корни.</p></section>
+<section class="question"><h3>Задача</h3><p>Реши (x² − 4)/(x − 2) = 4.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>ОДЗ: x ≠ 2.</li><li>При x ≠ 2 сокращаем дробь: x + 2 = 4.</li><li>Получаем x = 2, но эта точка исключена из ОДЗ.</li></ol><p class="answer"><strong>Ответ</strong> Корней нет</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Проверяй корни по исходным знаменателям.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t22" hidden>
+<header><div class="overline">Уравнения и алгебра · ОГЭ № 20</div><h2>Система линейных уравнений</h2></header>
+<section class="rule"><h3>Правило</h3><p>Вырази одну переменную или сложи уравнения, чтобы исключить её. Затем найди вторую переменную.</p></section>
+<section class="question"><h3>Задача</h3><p>Реши систему x + y = 9 и x − y = 3.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Складываем: 2x = 12, значит x = 6.</li><li>Подставляем в первое: 6 + y = 9, y = 3.</li><li>Проверяем второе: 6 − 3 = 3.</li></ol><p class="answer"><strong>Ответ</strong> (6; 3)</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Решение системы — пара, удовлетворяющая обоим уравнениям.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t23" hidden>
+<header><div class="overline">Уравнения и алгебра · ОГЭ № 20</div><h2>Замена переменной</h2></header>
+<section class="rule"><h3>Правило</h3><p>Обозначь повторяющееся выражение новой переменной, укажи её возможные значения и вернись к исходной.</p></section>
+<section class="question"><h3>Задача</h3><p>Реши x⁴ − 5x² + 4 = 0.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Пусть t = x², тогда t ≥ 0.</li><li>t² − 5t + 4 = (t − 1)(t − 4) = 0.</li><li>x² = 1 или x² = 4. Получаем x = ±1 или x = ±2.</li></ol><p class="answer"><strong>Ответ</strong> −2, −1, 1, 2</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Ответ требуется по x, а не по t.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t24" hidden>
+<header><div class="overline">Вероятность · ОГЭ № 10</div><h2>Равновозможные исходы</h2></header>
+<section class="rule"><h3>Правило</h3><p>Если исходы равновозможны, P = благоприятные исходы / все исходы.</p></section>
+<section class="question"><h3>Задача</h3><p>В коробке 4 белых и 6 синих шаров. Наугад выбирают один шар. Найди вероятность синего.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Всего 4 + 6 = 10 шаров.</li><li>Подходят 6 исходов.</li><li>P = 6/10 = 0,6.</li></ol><p class="answer"><strong>Ответ</strong> 0,6</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Убедись, что каждый шар можно выбрать с одинаковой вероятностью.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t25" hidden>
+<header><div class="overline">Вероятность · ОГЭ № 10</div><h2>Противоположное событие</h2></header>
+<section class="rule"><h3>Правило</h3><p>P(хотя бы один успех) = 1 − P(ни одного успеха).</p></section>
+<section class="question"><h3>Задача</h3><p>Честную монету бросают два раза. Найди вероятность хотя бы одного орла.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Противоположное событие — две решки.</li><li>Вероятность двух решек: 1/2 · 1/2 = 1/4.</li><li>Искомая вероятность: 1 − 1/4 = 3/4.</li></ol><p class="answer"><strong>Ответ</strong> 0,75</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Перемножение вероятностей здесь допустимо, потому что броски независимы.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t26" hidden>
+<header><div class="overline">Функции · ОГЭ № 11</div><h2>График линейной функции</h2></header>
+<section class="rule"><h3>Правило</h3><p>В y = kx + b число b — пересечение с осью Oy. Наклон k = изменение y / изменение x.</p></section>
+<section class="question"><h3>Задача</h3><p>Прямая проходит через точки (0; 1) и (2; 5). Найди её формулу.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="График линейной функции: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><path d="M 42 85 L 285 85" stroke="#627b96" stroke-width="2.8" fill="none"/><path d="M 133 123 L 133 10" stroke="#627b96" stroke-width="2.8" fill="none"/><text x="289" y="80" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">x</text><text x="143" y="13" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">y</text><text x="123" y="97" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">0</text><path d="M 106 113 L 189 13" stroke="#179452" stroke-width="2.8" fill="none"/><circle cx="133" cy="80" r="4.3" fill="#184e92" stroke="#184e92" stroke-width="2"/><circle cx="165" cy="41" r="4.3" fill="#184e92" stroke="#184e92" stroke-width="2"/><text x="187" y="46" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">(2; 5)</text><text x="116" y="72" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">(0; 1)</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>При x = 0 имеем y = 1, значит b = 1.</li><li>k = (5 − 1)/(2 − 0) = 2.</li><li>Подставляем: y = 2x + 1.</li></ol><p class="answer"><strong>Ответ</strong> y = 2x + 1</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Для наклона делим изменение высоты на изменение абсциссы.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t27" hidden>
+<header><div class="overline">Функции · ОГЭ № 11, 22</div><h2>Парабола и её вершина</h2></header>
+<section class="rule"><h3>Правило</h3><p>В y = a(x − h)² + k вершина (h; k). При a &gt; 0 ветви направлены вверх, при a &lt; 0 — вниз.</p></section>
+<section class="question"><h3>Задача</h3><p>Определи вершину и нули y = (x − 2)² − 1.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Вершина (2; −1), ветви вверх.</li><li>Для нулей: (x − 2)² = 1, x − 2 = ±1.</li><li>Получаем x = 1 и x = 3.</li></ol><p class="answer"><strong>Ответ</strong> Вершина (2; −1); нули 1 и 3</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Внутренний знак «−» перед 2 соответствует абсциссе +2.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t28" hidden>
+<header><div class="overline">Функции · ОГЭ № 11</div><h2>График обратной пропорциональности</h2></header>
+<section class="rule"><h3>Правило</h3><p>Для y = k/x при k &gt; 0 ветви в I и III четвертях, при k &lt; 0 — во II и IV. Точка с x = 0 исключена.</p></section>
+<section class="question"><h3>Задача</h3><p>График y = k/x проходит через (2; −3). Найди k и четверти.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Подставляем: −3 = k/2.</li><li>Умножаем на 2: k = −6.</li><li>Знаки x и y противоположны: II и IV четверти.</li></ol><p class="answer"><strong>Ответ</strong> k = −6; II и IV</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Проверяй знак коэффициента подстановкой точки.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t29" hidden>
+<header><div class="overline">Вычисления · ОГЭ № 12</div><h2>Подстановка в формулу</h2></header>
+<section class="rule"><h3>Правило</h3><p>Сверь единицы с формулой. Подставляй отрицательное значение в скобках.</p></section>
+<section class="question"><h3>Задача</h3><p>По формуле T = 2x² − 3x найди T при x = −2.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Подставляем: T = 2 · (−2)² − 3 · (−2).</li><li>Возводим в квадрат и вычисляем произведения: 8 + 6.</li><li>Складываем: 14.</li></ol><p class="answer"><strong>Ответ</strong> 14</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Квадрат отрицательного числа положительный.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t30" hidden>
+<header><div class="overline">Вычисления · ОГЭ № 12</div><h2>Как выразить переменную</h2></header>
+<section class="rule"><h3>Правило</h3><p>Изолируй нужную переменную обратными операциями и проверь единицы.</p></section>
+<section class="question"><h3>Задача</h3><p>Площадь трапеции 42 см², основания 5 и 9 см. Найди высоту из S = (a + b)h/2.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Умножаем на 2: 2S = (a + b)h.</li><li>Делим на a + b: h = 2S/(a + b).</li><li>h = 84/14 = 6 см.</li></ol><p class="answer"><strong>Ответ</strong> 6 см</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>После подстановки дели на всю сумму оснований.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t31" hidden>
+<header><div class="overline">Уравнения и алгебра · ОГЭ № 13</div><h2>Линейные неравенства</h2></header>
+<section class="rule"><h3>Правило</h3><p>При умножении или делении обеих частей на отрицательное число знак неравенства меняется.</p></section>
+<section class="question"><h3>Задача</h3><p>Реши −3x + 6 &gt; 0.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Переносим 6: −3x &gt; −6.</li><li>Делим на −3 и меняем знак: x &lt; 2.</li><li>На прямой точка 2 выколота, решение слева.</li></ol><p class="answer"><strong>Ответ</strong> (−∞; 2)</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Круглая скобка означает, что граница не входит.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t32" hidden>
+<header><div class="overline">Уравнения и алгебра · ОГЭ № 13, 20</div><h2>Квадратные неравенства</h2></header>
+<section class="rule"><h3>Правило</h3><p>Найди нули трёхчлена и знаки между ними. Для ветвей вверх при двух разных корнях выражение отрицательно между корнями.</p></section>
+<section class="question"><h3>Задача</h3><p>Реши x² − 4x + 3 ≤ 0.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Разлагаем: (x − 1)(x − 3) ≤ 0.</li><li>При x = 2 произведение отрицательно; вне корней оно положительно.</li><li>Знак нестрогий, поэтому включаем обе границы.</li></ol><p class="answer"><strong>Ответ</strong> [1; 3]</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Ориентацию ветвей определяет знак коэффициента при x².</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t33" hidden>
+<header><div class="overline">Уравнения и алгебра · ОГЭ № 20</div><h2>Дробные неравенства</h2></header>
+<section class="rule"><h3>Правило</h3><p>Отметь нули числителя и знаменателя. На каждом интервале проверь знак дроби.</p></section>
+<section class="question"><h3>Задача</h3><p>Реши (x − 1)/(x + 2) ≥ 0.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Критические точки −2 и 1. В точке −2 знаменатель равен нулю.</li><li>Подставляем −3, 0 и 2: знаки +, −, +.</li><li>Точку 1 включаем, точку −2 исключаем.</li></ol><p class="answer"><strong>Ответ</strong> (−∞; −2) ∪ [1; +∞)</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Ноль знаменателя всегда исключается.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t34" hidden>
+<header><div class="overline">Вычисления · ОГЭ № 14</div><h2>Арифметическая прогрессия</h2></header>
+<section class="rule"><h3>Правило</h3><p>Разность d постоянна. aₙ = a₁ + (n − 1)d, Sₙ = n(a₁ + aₙ)/2.</p></section>
+<section class="question"><h3>Задача</h3><p>В первом ряду 12 мест, в каждом следующем на 3 больше. Найди число мест в пятом ряду и сумму за пять рядов.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>До пятого ряда четыре перехода.</li><li>a₅ = 12 + 4 · 3 = 24.</li><li>S₅ = 5(12 + 24)/2 = 90.</li></ol><p class="answer"><strong>Ответ</strong> 24 места; всего 90</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Для номера n переходов ровно n − 1.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t35" hidden>
+<header><div class="overline">Вычисления · ОГЭ № 14</div><h2>Геометрическая прогрессия</h2></header>
+<section class="rule"><h3>Правило</h3><p>Отношение q между соседними ненулевыми членами постоянно. bₙ = b₁ · qⁿ⁻¹; при q ≠ 1 сумма Sₙ = b₁(qⁿ − 1)/(q − 1).</p></section>
+<section class="question"><h3>Задача</h3><p>Первый член 3, каждый следующий вдвое больше. Найди четвёртый член и сумму первых четырёх.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>q = 2. От первого до четвёртого члена три перехода.</li><li>b₄ = 3 · 2³ = 24.</li><li>S₄ = 3(2⁴ − 1)/(2 − 1) = 45.</li></ol><p class="answer"><strong>Ответ</strong> 24; сумма 45</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>При q = 1 сумма равна nb₁. Увеличение на 20% соответствует q = 1,2.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t36" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 15, 23, 24</div><h2>Высота треугольника</h2></header>
+<section class="rule"><h3>Правило</h3><p>Высота — перпендикуляр из вершины к прямой, содержащей противоположную сторону.</p></section>
+<section class="question"><h3>Задача</h3><p>Основание BC = 10 см, AH ⟂ BC и AH = 6 см. Найди площадь ABC.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Высота треугольника: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="40,111 155,19 275,111" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 155 19 L 155 111" stroke="#179452" stroke-width="2.8" fill="none" stroke-dasharray="6 4"/><text x="155" y="15" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="32" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="284" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="155" y="133" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">H</text><path d="M155 102 h9 v9" stroke="#179452" fill="none"/></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Сторона BC и высота AH соответствуют друг другу.</li><li>S = BC · AH / 2.</li><li>S = 10 · 6 / 2 = 30 см².</li></ol><p class="answer"><strong>Ответ</strong> 30 см²</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>У тупоугольного треугольника основание высоты может лежать на продолжении стороны.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t37" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 15, 23, 24</div><h2>Медиана треугольника</h2></header>
+<section class="rule"><h3>Правило</h3><p>Медиана соединяет вершину с серединой противоположной стороны.</p></section>
+<section class="question"><h3>Задача</h3><p>AM — медиана. BC = 14 см. Найди BM и MC.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Медиана треугольника: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="40,111 145,20 275,111" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 145 20 L 158 111" stroke="#179452" stroke-width="2.8" fill="none" stroke-dasharray="6 4"/><text x="145" y="15" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="32" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="284" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="158" y="133" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">M</text><path d="M 96 105 L 96 117" stroke="#179452" stroke-width="2.8" fill="none"/><path d="M 216 105 L 216 117" stroke="#179452" stroke-width="2.8" fill="none"/></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Точка M — середина BC, значит BM = MC.</li><li>Каждый отрезок равен половине BC.</li><li>BM = MC = 14/2 = 7 см.</li></ol><p class="answer"><strong>Ответ</strong> 7 см и 7 см</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Медиана произвольного треугольника не обязана быть высотой.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t38" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 15, 23, 24</div><h2>Биссектриса треугольника</h2></header>
+<section class="rule"><h3>Правило</h3><p>Биссектриса делит угол пополам. Если AD — биссектриса ∠A, то BD/DC = AB/AC.</p></section>
+<section class="question"><h3>Задача</h3><p>AB = 6 см, AC = 9 см, BC = 10 см. AD — биссектриса. Найди BD и DC.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Биссектриса треугольника: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="40,111 145,20 275,111" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 145 20 L 134 111" stroke="#179452" stroke-width="2.8" fill="none" stroke-dasharray="6 4"/><text x="145" y="15" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="32" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="284" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="134" y="133" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">D</text><path d="M 129 35 Q 136 44 142 44 M 142 44 Q 152 45 163 36" fill="none" stroke="#179452" stroke-width="2"/></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>BD/DC = 6/9 = 2/3.</li><li>Вся сторона — 5 равных долей, одна равна 10/5 = 2 см.</li><li>BD = 2 · 2 = 4 см, DC = 3 · 2 = 6 см.</li></ol><p class="answer"><strong>Ответ</strong> 4 см и 6 см</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Биссектриса делит пополам угол. Сторона делится пополам при равных прилежащих сторонах.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t39" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 15, 23</div><h2>Углы треугольника</h2></header>
+<section class="rule"><h3>Правило</h3><p>Сумма внутренних углов треугольника — 180°. Внешний угол равен сумме двух внутренних, не смежных с ним.</p></section>
+<section class="question"><h3>Задача</h3><p>Углы A и B равны 43° и 72°. Найди внутренний и внешний углы при C.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>∠C = 180° − 43° − 72° = 65°.</li><li>Внешний при C смежен с внутренним: 180° − 65° = 115°.</li><li>Проверка: 43° + 72° = 115°.</li></ol><p class="answer"><strong>Ответ</strong> 65° и 115°</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Внешний угол смежен ровно с одним внутренним углом.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t40" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 15, 19, 23, 24</div><h2>Равнобедренный треугольник</h2></header>
+<section class="rule"><h3>Правило</h3><p>Углы при основании равны. Высота, проведённая из вершины к основанию, одновременно медиана и биссектриса.</p></section>
+<section class="question"><h3>Задача</h3><p>AB = AC, угол A равен 44°, BC = 12 см. Высота AH опущена на BC. Найди угол B и отрезок BH.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Равнобедренный треугольник: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="40,111 155,19 275,111" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 155 19 L 155 111" stroke="#179452" stroke-width="2.8" fill="none" stroke-dasharray="6 4"/><text x="155" y="15" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="32" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="284" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="155" y="133" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">H</text><path d="M155 102 h9 v9" stroke="#179452" fill="none"/></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>∠B = ∠C. В сумме они дают 180° − 44° = 136°.</li><li>∠B = 136°/2 = 68°.</li><li>AH — медиана к основанию, поэтому BH = 12/2 = 6 см.</li></ol><p class="answer"><strong>Ответ</strong> 68° и 6 см</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Совпадение трёх линий относится к линии из вершины, соединённой с основанием.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t41" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 15, 18, 23, 25</div><h2>Теорема Пифагора</h2></header>
+<section class="rule"><h3>Правило</h3><p>В прямоугольном треугольнике c² = a² + b², где c — гипотенуза.</p></section>
+<section class="question"><h3>Задача</h3><p>Гипотенуза 13 см, один катет 5 см. Найди второй катет.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Теорема Пифагора: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="105,110 165,30 165,110" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M155 110 v-10 h10" stroke="#179452" fill="none"/><text x="131" y="61" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">13</text><text x="135" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">5</text><text x="180" y="72" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">b</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Составляем: 13² = 5² + b².</li><li>b² = 169 − 25 = 144.</li><li>Берём положительный корень: b = 12 см.</li></ol><p class="answer"><strong>Ответ</strong> 12 см</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Гипотенуза находится напротив прямого угла.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t42" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 15, 18, 23</div><h2>Синус, косинус и тангенс</h2></header>
+<section class="rule"><h3>Правило</h3><p>Для острого угла: sin = противолежащий катет / гипотенуза; cos = прилежащий катет / гипотенуза; tg = противолежащий / прилежащий.</p></section>
+<section class="question"><h3>Задача</h3><p>Напротив угла α лежит катет 3, рядом — 4, гипотенуза 5. Найди три отношения.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Синус, косинус и тангенс: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="105,110 165,30 165,110" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M155 110 v-10 h10" stroke="#179452" fill="none"/><text x="115" y="106" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">α</text><text x="135" y="127" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">4</text><text x="179" y="75" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">3</text><text x="129" y="63" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">5</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>sin α = 3/5.</li><li>cos α = 4/5.</li><li>tg α = 3/4.</li></ol><p class="answer"><strong>Ответ</strong> 3/5; 4/5; 3/4</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Противолежащий катет выбирают относительно названного угла.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t43" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 15, 17, 23, 25</div><h2>Площадь треугольника</h2></header>
+<section class="rule"><h3>Правило</h3><p>S = ah/2. Если известны две стороны a и b и угол γ между ними, S = ab sin γ/2.</p></section>
+<section class="question"><h3>Задача</h3><p>Стороны 8 и 5 см образуют угол 30°. Найди площадь.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Площадь треугольника: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="40,111 155,19 275,111" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 155 19 L 155 111" stroke="#179452" stroke-width="2.8" fill="none" stroke-dasharray="6 4"/><text x="155" y="15" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="32" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="284" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="155" y="133" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">H</text><path d="M155 102 h9 v9" stroke="#179452" fill="none"/></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Берём две данные стороны и угол между ними.</li><li>sin 30° = 1/2.</li><li>S = 8 · 5 · (1/2) / 2 = 10 см².</li></ol><p class="answer"><strong>Ответ</strong> 10 см²</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>В формуле с синусом угол должен быть между взятыми сторонами.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t44" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 19, 23, 24</div><h2>Равенство: две стороны и угол между ними</h2></header>
+<section class="rule"><h3>Правило</h3><p>Если две стороны и угол между ними попарно равны, треугольники равны.</p></section>
+<section class="question"><h3>Задача</h3><p>AB = DE = 4, AC = DF = 6, ∠BAC = ∠EDF = 50°. Докажи, что BC = EF.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Равенство: две стороны и угол между ними: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="38,109 125,109 72,45" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 38 109 L 125 109" stroke="#d34a47" stroke-width="2.8" fill="none"/><path d="M 72 45 L 38 109" stroke="#2675c2" stroke-width="2.8" fill="none"/><path d="M52 109 Q51 101 44 97" fill="none" stroke="#e48321" stroke-width="2"/><polygon points="176,109 263,109 210,45" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 176 109 L 263 109" stroke="#d34a47" stroke-width="2.8" fill="none"/><path d="M 210 45 L 176 109" stroke="#2675c2" stroke-width="2.8" fill="none"/><path d="M190 109 Q189 101 182 97" fill="none" stroke="#e48321" stroke-width="2"/><text x="38" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="125" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="72" y="39" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="176" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">D</text><text x="263" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">E</text><text x="210" y="39" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">F</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Данные стороны сходятся в A и D. Углы между ними равны.</li><li>ABC и DEF равны по первому признаку.</li><li>При соответствии A ↔ D, B ↔ E, C ↔ F стороны BC и EF равны.</li></ol><p class="answer"><strong>Ответ</strong> BC = EF</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Угол должен лежать между двумя данными сторонами.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t45" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 19, 23, 24</div><h2>Равенство: сторона и два прилежащих угла</h2></header>
+<section class="rule"><h3>Правило</h3><p>Достаточно равенства стороны и двух углов, прилежащих к ней.</p></section>
+<section class="question"><h3>Задача</h3><p>AB = DE, ∠A = ∠D = 40°, ∠B = ∠E = 65°. Докажи AC = DF.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Равенство: сторона и два прилежащих угла: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="38,109 125,109 72,45" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M52 109 Q51 101 44 97" fill="none" stroke="#e48321" stroke-width="2"/><path d="M112 109 Q114 101 117 98" fill="none" stroke="#179452" stroke-width="2"/><polygon points="176,109 263,109 210,45" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M190 109 Q189 101 182 97" fill="none" stroke="#e48321" stroke-width="2"/><path d="M250 109 Q252 101 255 98" fill="none" stroke="#179452" stroke-width="2"/><text x="38" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="125" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="72" y="39" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="176" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">D</text><text x="263" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">E</text><text x="210" y="39" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">F</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Углы A и B прилежат к AB, углы D и E — к DE.</li><li>ABC и DEF равны по второму признаку.</li><li>Соответствующие стороны AC и DF равны.</li></ol><p class="answer"><strong>Ответ</strong> AC = DF</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Два равных угла без стороны позволяют заключить только подобие.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t46" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 19, 23, 24</div><h2>Равенство: три стороны</h2></header>
+<section class="rule"><h3>Правило</h3><p>Если три стороны одного треугольника попарно равны трём сторонам другого, треугольники равны.</p></section>
+<section class="question"><h3>Задача</h3><p>AB = DE = 3, AC = DF = 4, BC = EF = 5. Докажи ∠A = ∠D.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Равенство: три стороны: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="38,109 115,109 38,51" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 38 109 L 115 109" stroke="#d34a47" stroke-width="2.8" fill="none"/><path d="M 115 109 L 38 51" stroke="#179452" stroke-width="2.8" fill="none"/><path d="M 38 51 L 38 109" stroke="#2675c2" stroke-width="2.8" fill="none"/><polygon points="180,109 257,109 180,51" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 180 109 L 257 109" stroke="#d34a47" stroke-width="2.8" fill="none"/><path d="M 257 109 L 180 51" stroke="#179452" stroke-width="2.8" fill="none"/><path d="M 180 51 L 180 109" stroke="#2675c2" stroke-width="2.8" fill="none"/><text x="38" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="115" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="38" y="45" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="180" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">D</text><text x="257" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">E</text><text x="180" y="45" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">F</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Сопоставляем три пары равных сторон.</li><li>ABC и DEF равны по третьему признаку.</li><li>Углы A и D соответствуют друг другу, значит равны.</li></ol><p class="answer"><strong>Ответ</strong> ∠A = ∠D</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Следи за соответствием вершин, а не за тем, как повернут рисунок.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t47" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 15, 23, 24, 25</div><h2>Подобие: два угла</h2></header>
+<section class="rule"><h3>Правило</h3><p>Если два угла одного треугольника равны двум углам другого, треугольники подобны.</p></section>
+<section class="question"><h3>Задача</h3><p>∠A = ∠D, ∠B = ∠E. AB = 4, DE = 10, AC = 6. Найди DF.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Подобие: два угла: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="38,109 125,109 72,45" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M52 109 Q51 101 44 97" fill="none" stroke="#e48321" stroke-width="2"/><path d="M112 109 Q114 101 117 98" fill="none" stroke="#179452" stroke-width="2"/><polygon points="166,109 287,109 214,20" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M180 109 Q179 101 172 97" fill="none" stroke="#e48321" stroke-width="2"/><path d="M274 109 Q276 101 279 98" fill="none" stroke="#179452" stroke-width="2"/><text x="38" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="125" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="72" y="39" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="166" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">D</text><text x="287" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">E</text><text x="214" y="14" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">F</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>ABC ∼ DEF по двум углам; A ↔ D, B ↔ E, C ↔ F.</li><li>Коэффициент от ABC к DEF: DE/AB = 10/4 = 2,5.</li><li>DF = AC · 2,5 = 15.</li></ol><p class="answer"><strong>Ответ</strong> 15</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Найди соответствие углов до записи отношений сторон.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t48" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 15, 23, 24, 25</div><h2>Подобие: две стороны и угол между ними</h2></header>
+<section class="rule"><h3>Правило</h3><p>Две пары сторон должны быть пропорциональны, а углы между ними — равны.</p></section>
+<section class="question"><h3>Задача</h3><p>AB = 4, AC = 6, DE = 8, DF = 12, ∠A = ∠D. Как связаны BC и EF?</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Подобие: две стороны и угол между ними: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="38,109 125,109 72,45" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 38 109 L 125 109" stroke="#d34a47" stroke-width="2.8" fill="none"/><path d="M 72 45 L 38 109" stroke="#2675c2" stroke-width="2.8" fill="none"/><path d="M52 109 Q51 101 44 97" fill="none" stroke="#e48321" stroke-width="2"/><polygon points="166,109 287,109 214,20" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 166 109 L 287 109" stroke="#d34a47" stroke-width="2.8" fill="none"/><path d="M 214 20 L 166 109" stroke="#2675c2" stroke-width="2.8" fill="none"/><path d="M180 109 Q179 101 172 97" fill="none" stroke="#e48321" stroke-width="2"/><text x="38" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="125" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="72" y="39" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="166" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">D</text><text x="287" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">E</text><text x="214" y="14" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">F</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>AB/DE = 4/8 = 1/2, AC/DF = 6/12 = 1/2.</li><li>Углы A и D лежат между указанными сторонами, поэтому ABC ∼ DEF.</li><li>Отсюда BC/EF = 1/2.</li></ol><p class="answer"><strong>Ответ</strong> EF = 2BC</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Равенство углов вне указанных пар сторон не даёт этот признак.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t49" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 15, 23, 24, 25</div><h2>Подобие: три стороны</h2></header>
+<section class="rule"><h3>Правило</h3><p>Если все три отношения соответствующих сторон равны, треугольники подобны.</p></section>
+<section class="question"><h3>Задача</h3><p>Стороны ABC равны 3, 4, 5, а DEF — 6, 8, 10. Установи подобие и найди коэффициент перехода от ABC к DEF.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Подобие: три стороны: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="38,109 115,109 38,51" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 38 109 L 115 109" stroke="#d34a47" stroke-width="2.8" fill="none"/><path d="M 115 109 L 38 51" stroke="#179452" stroke-width="2.8" fill="none"/><path d="M 38 51 L 38 109" stroke="#2675c2" stroke-width="2.8" fill="none"/><polygon points="180,109 283,109 180,32" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 180 109 L 283 109" stroke="#d34a47" stroke-width="2.8" fill="none"/><path d="M 283 109 L 180 32" stroke="#179452" stroke-width="2.8" fill="none"/><path d="M 180 32 L 180 109" stroke="#2675c2" stroke-width="2.8" fill="none"/><text x="38" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="115" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="38" y="45" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="180" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">D</text><text x="283" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">E</text><text x="180" y="26" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">F</text><text x="76" y="101" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">4</text><text x="26" y="81" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">3</text><text x="89" y="76" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">5</text><text x="232" y="101" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">8</text><text x="168" y="72" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">6</text><text x="238" y="63" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">10</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Сравниваем короткую с короткой, среднюю со средней и длинную с длинной.</li><li>6/3 = 8/4 = 10/5 = 2.</li><li>Все отношения равны. Треугольники подобны по трём сторонам.</li></ol><p class="answer"><strong>Ответ</strong> k = 2</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>В обратном направлении коэффициент равен 1/2.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t50" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 23, 24, 25</div><h2>Подобие: площади и высоты</h2></header>
+<section class="rule"><h3>Правило</h3><p>При коэффициенте подобия k соответствующие высоты относятся как k, площади — как k².</p></section>
+<section class="question"><h3>Задача</h3><p>Сторона большого треугольника втрое больше соответствующей стороны малого. Площадь малого равна 7 см². Найди площадь большого.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>k = 3.</li><li>Отношение площадей равно 3² = 9.</li><li>Площадь большого: 7 · 9 = 63 см².</li></ol><p class="answer"><strong>Ответ</strong> 63 см²</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Квадрат коэффициента применяется к площади, а не к периметру.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t51" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 16, 23, 25</div><h2>Центральный и вписанный углы</h2></header>
+<section class="rule"><h3>Правило</h3><p>Вписанный угол равен половине дуги, на которую опирается. Центральный угол, стягивающий эту дугу, равен её градусной мере.</p></section>
+<section class="question"><h3>Задача</h3><p>Малая дуга AB равна 100°. Точка C лежит на большой дуге. Найди ∠ACB.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Центральный и вписанный углы: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><circle cx="158" cy="68" r="52" fill="#edf6ff" stroke="#255397" stroke-width="2.6"/><path d="M 118 102 L 158 16" stroke="#179452" stroke-width="2.8" fill="none"/><path d="M 198 102 L 158 16" stroke="#179452" stroke-width="2.8" fill="none"/><path d="M 118 102 L 158 68" stroke="#d34a47" stroke-width="2.8" fill="none"/><path d="M 198 102 L 158 68" stroke="#d34a47" stroke-width="2.8" fill="none"/><text x="106" y="112" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="210" y="112" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="158" y="12" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="158" y="62" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">O</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Вершина C лежит на окружности, значит угол вписанный.</li><li>Дуга AB, не содержащая C, равна 100°.</li><li>∠ACB = 100°/2 = 50°.</li></ol><p class="answer"><strong>Ответ</strong> 50°</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Проверь, какую из двух дуг AB перехватывает угол.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t52" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 16, 23, 25</div><h2>Касательная и радиус</h2></header>
+<section class="rule"><h3>Правило</h3><p>Радиус, проведённый в точку касания, перпендикулярен касательной. Касательные из одной внешней точки равны.</p></section>
+<section class="question"><h3>Задача</h3><p>Из P проведена касательная PA. OA = 5 см, OP = 13 см. Найди PA.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Касательная и радиус: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><circle cx="115" cy="70" r="39" fill="#edf6ff" stroke="#255397" stroke-width="2.6"/><path d="M 154 13 L 154 130" stroke="#179452" stroke-width="2.8" fill="none"/><path d="M 115 70 L 154 70" stroke="#255397" stroke-width="2.8" fill="none"/><path d="M 115 70 L 154 13" stroke="#d34a47" stroke-width="2.8" fill="none"/><path d="M145 70 v-9 h9" stroke="#179452" fill="none"/><text x="104" y="76" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">O</text><text x="165" y="76" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="165" y="18" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">P</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>OA ⟂ PA, поэтому OAP — прямоугольный треугольник.</li><li>Гипотенуза OP. PA² = 13² − 5² = 144.</li><li>PA = 12 см.</li></ol><p class="answer"><strong>Ответ</strong> 12 см</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Перпендикулярен радиус именно к точке касания.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t53" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 16, 23</div><h2>Длина окружности и площадь круга</h2></header>
+<section class="rule"><h3>Правило</h3><p>C = 2πR = πd. S = πR².</p></section>
+<section class="question"><h3>Задача</h3><p>Диаметр круга 10 см. Найди длину окружности и площадь круга.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Радиус R = 10/2 = 5 см.</li><li>C = 2π · 5 = 10π см.</li><li>S = π · 5² = 25π см².</li></ol><p class="answer"><strong>Ответ</strong> 10π см; 25π см²</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>В формулу площади подставляется радиус.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t54" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 16, 19, 25</div><h2>Вписанный четырёхугольник</h2></header>
+<section class="rule"><h3>Правило</h3><p>У вписанного четырёхугольника противоположные углы в сумме дают 180°.</p></section>
+<section class="question"><h3>Задача</h3><p>ABCD вписан в окружность. ∠A = 72°. Найди ∠C.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>A и C — противоположные вершины.</li><li>∠A + ∠C = 180°.</li><li>∠C = 180° − 72° = 108°.</li></ol><p class="answer"><strong>Ответ</strong> 108°</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Правило относится к противоположным, а не к соседним углам.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t55" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 17, 19, 23, 24</div><h2>Свойства параллелограмма</h2></header>
+<section class="rule"><h3>Правило</h3><p>У параллелограмма противоположные стороны и углы равны, соседние углы дают 180°, диагонали делятся пополам.</p></section>
+<section class="question"><h3>Задача</h3><p>В параллелограмме ABCD ∠A = 65°. Диагонали пересеклись в O, AO = 4 см. Найди ∠B и AC.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Свойства параллелограмма: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="55,109 221,109 269,29 104,29" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 55 109 L 269 29" stroke="#179452" stroke-width="2.8" fill="none"/><path d="M 221 109 L 104 29" stroke="#d34a47" stroke-width="2.8" fill="none"/><text x="48" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="226" y="126" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="278" y="26" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="95" y="26" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">D</text><text x="163" y="61" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">O</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>∠B = 180° − 65° = 115°.</li><li>AO = OC по свойству диагоналей.</li><li>AC = 2 · 4 = 8 см.</li></ol><p class="answer"><strong>Ответ</strong> 115° и 8 см</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Диагонали параллелограмма не обязаны быть равны.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t56" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 17, 19, 23</div><h2>Прямоугольник, ромб и квадрат</h2></header>
+<section class="rule"><h3>Правило</h3><p>Диагонали прямоугольника равны, ромба — перпендикулярны. У квадрата выполняются оба свойства.</p></section>
+<section class="question"><h3>Задача</h3><p>У ромба диагонали 6 и 8 см. Найди сторону и площадь.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Половины диагоналей 3 и 4 см образуют катеты прямоугольного треугольника.</li><li>Сторона ромба √(3² + 4²) = 5 см.</li><li>S = 6 · 8/2 = 24 см².</li></ol><p class="answer"><strong>Ответ</strong> 5 см; 24 см²</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>На Пифагора идут половины диагоналей, на площадь — полные длины.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t57" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 17, 23, 25</div><h2>Трапеция: средняя линия и площадь</h2></header>
+<section class="rule"><h3>Правило</h3><p>Средняя линия m = (a + b)/2, где a и b — основания. Площадь S = mh.</p></section>
+<section class="question"><h3>Задача</h3><p>Основания 8 и 14 см, высота 5 см. Найди m и S.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Трапеция: средняя линия и площадь: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="43,112 99,32 225,32 274,112" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 71 72 L 249 72" stroke="#179452" stroke-width="2.8" fill="none"/><path d="M 106 32 L 106 112" stroke="#d34a47" stroke-width="2.8" fill="none" stroke-dasharray="6 4"/><text x="160" y="27" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">8</text><text x="160" y="128" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">14</text><text x="118" y="65" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">5</text><text x="170" y="69" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">m</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>m = (8 + 14)/2 = 11 см.</li><li>S = 11 · 5 = 55 см².</li><li>Проверка формулой: S = (8 + 14) · 5/2 = 55.</li></ol><p class="answer"><strong>Ответ</strong> 11 см; 55 см²</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>В сумму входят две параллельные стороны.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t58" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 17, 23</div><h2>Площади четырёхугольников</h2></header>
+<section class="rule"><h3>Правило</h3><p>Прямоугольник: S = ab; квадрат: S = a²; параллелограмм: S = ah; ромб: S = d₁d₂/2; трапеция: S = (a + b)h/2.</p></section>
+<section class="question"><h3>Задача</h3><p>Сторона параллелограмма 9 см, высота к ней 4 см. Найди площадь.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Берём сторону 9 как основание.</li><li>Ей соответствует высота 4.</li><li>S = 9 · 4 = 36 см².</li></ol><p class="answer"><strong>Ответ</strong> 36 см²</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Наклонная боковая сторона не заменяет высоту.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t59" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 18</div><h2>Длина отрезка на клетках</h2></header>
+<section class="rule"><h3>Правило</h3><p>Измерь горизонтальное и вертикальное смещения и используй теорему Пифагора.</p></section>
+<section class="question"><h3>Задача</h3><p>От A до B нужно пройти 3 клетки вправо и 4 вверх. Сторона клетки 1. Найди AB.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Длина отрезка на клетках: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><path d="M 75 10 L 75 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 95 10 L 95 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 115 10 L 115 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 135 10 L 135 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 155 10 L 155 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 175 10 L 175 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 195 10 L 195 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 215 10 L 215 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 10 L 235 10" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 30 L 235 30" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 50 L 235 50" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 70 L 235 70" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 90 L 235 90" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 110 L 235 110" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 130 L 235 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><polygon points="105,110 165,30 165,110" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M155 110 v-10 h10" stroke="#179452" fill="none"/><text x="96" y="122" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="175" y="28" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="134" y="127" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">3</text><text x="182" y="74" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">4</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Достраиваем прямоугольный треугольник.</li><li>Катеты 3 и 4.</li><li>AB = √(3² + 4²) = 5.</li></ol><p class="answer"><strong>Ответ</strong> 5</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Диагональный отрезок не измеряется суммой катетов.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t60" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 18</div><h2>Площадь фигуры на клетках</h2></header>
+<section class="rule"><h3>Правило</h3><p>Дополняй фигуру до прямоугольника и вычитай лишние части либо разбивай на простые фигуры.</p></section>
+<section class="question"><h3>Задача</h3><p>Прямоугольный треугольник занимает половину прямоугольника 3 × 4 клетки. Сторона клетки 1.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Площадь фигуры на клетках: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><path d="M 75 10 L 75 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 95 10 L 95 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 115 10 L 115 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 135 10 L 135 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 155 10 L 155 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 175 10 L 175 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 195 10 L 195 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 215 10 L 215 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 10 L 235 10" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 30 L 235 30" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 50 L 235 50" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 70 L 235 70" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 90 L 235 90" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 110 L 235 110" stroke="#e1edfc" stroke-width="2.8" fill="none"/><path d="M 75 130 L 235 130" stroke="#e1edfc" stroke-width="2.8" fill="none"/><polygon points="105,110 165,30 165,110" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M155 110 v-10 h10" stroke="#179452" fill="none"/><text x="96" y="122" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="175" y="28" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="134" y="127" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">3</text><text x="182" y="74" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">4</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Площадь прямоугольника 3 · 4 = 12.</li><li>Диагональ делит его на два равных треугольника.</li><li>Площадь одного треугольника: 12/2 = 6.</li></ol><p class="answer"><strong>Ответ</strong> 6</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Если сторона клетки не 1, учти площадь одной клетки.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t61" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 19</div><h2>Истинные утверждения и контрпримеры</h2></header>
+<section class="rule"><h3>Правило</h3><p>Для истинного утверждения найди правило. Для опровержения общего утверждения достаточно одного контрпримера.</p></section>
+<section class="question"><h3>Задача</h3><p>Верно ли: «У каждого ромба диагонали равны»?</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Возьмём ромб с диагоналями 6 и 8.</li><li>Его полудиагонали перпендикулярны и дают четыре стороны длиной √(3² + 4²) = 5.</li><li>Диагонали различаются: 6 ≠ 8. Получили контрпример.</li></ol><p class="answer"><strong>Ответ</strong> Неверно</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Один удачный рисунок не подтверждает утверждение со словом «каждый».</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t62" hidden>
+<header><div class="overline">Текстовые задачи · ОГЭ № 21</div><h2>Движение: скорость, время, путь</h2></header>
+<section class="rule"><h3>Правило</h3><p>Используй s = vt. Если известны путь и скорость, время равно s/v.</p></section>
+<section class="question"><h3>Задача</h3><p>На 60 км со скоростью x уходит на час больше, чем при x + 10. Найди x.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>60/x − 60/(x + 10) = 1, x &gt; 0.</li><li>После умножения на x(x + 10): 600 = x² + 10x.</li><li>Корни 20 и −30. По смыслу подходит 20 км/ч.</li></ol><p class="answer"><strong>Ответ</strong> 20 км/ч</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Проверь: 60/20 − 60/30 = 1 ч.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t63" hidden>
+<header><div class="overline">Текстовые задачи · ОГЭ № 21</div><h2>Совместная работа</h2></header>
+<section class="rule"><h3>Правило</h3><p>Прими объём работы за 1. Производительность равна 1/t. При совместной работе производительности складываются.</p></section>
+<section class="question"><h3>Задача</h3><p>Один мастер выполняет заказ за 6 часов, второй — за 3. За сколько они выполнят его вместе?</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Первый выполняет 1/6 заказа в час, второй — 1/3.</li><li>Вместе: 1/6 + 1/3 = 1/2 заказа в час.</li><li>Время: 1 : (1/2) = 2 ч.</li></ol><p class="answer"><strong>Ответ</strong> 2 ч</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Складывай выполненные доли за час.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t64" hidden>
+<header><div class="overline">Текстовые задачи · ОГЭ № 21</div><h2>Смеси и концентрация</h2></header>
+<section class="rule"><h3>Правило</h3><p>Масса вещества равна массе раствора, умноженной на массовую долю. После смешивания складываются массы растворов и вещества.</p></section>
+<section class="question"><h3>Задача</h3><p>Смешали 200 г 10%-го и 300 г 20%-го раствора. Найди итоговую концентрацию.</p></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>В первом 200 · 0,10 = 20 г вещества, во втором 300 · 0,20 = 60 г.</li><li>Всего вещества 80 г, раствора 500 г.</li><li>80/500 = 0,16 = 16%.</li></ol><p class="answer"><strong>Ответ</strong> 16%</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Среднее арифметическое процентов подходит только при равных массах.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t65" hidden>
+<header><div class="overline">Функции · ОГЭ № 22</div><h2>График функции с модулем</h2></header>
+<section class="rule"><h3>Правило</h3><p>Раскрой модуль по знаку выражения внутри. Построй каждый кусок на его промежутке.</p></section>
+<section class="question"><h3>Задача</h3><p>Построй y = ∣x − 2∣. Сколько пересечений с прямой y = m?</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="График функции с модулем: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><path d="M 42 85 L 285 85" stroke="#627b96" stroke-width="2.8" fill="none"/><path d="M 133 123 L 133 10" stroke="#627b96" stroke-width="2.8" fill="none"/><text x="289" y="80" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">x</text><text x="143" y="13" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">y</text><text x="123" y="97" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">0</text><path d="M 77 30 L 165 85" stroke="#179452" stroke-width="2.8" fill="none"/><path d="M 165 85 L 265 22" stroke="#179452" stroke-width="2.8" fill="none"/><circle cx="165" cy="85" r="4.3" fill="#184e92" stroke="#184e92" stroke-width="2"/><text x="176" y="106" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">(2; 0)</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>При x &lt; 2: y = 2 − x. При x ≥ 2: y = x − 2.</li><li>Куски образуют угол с вершиной (2; 0).</li><li>При m &lt; 0 пересечений нет, при m = 0 одно, при m &gt; 0 два.</li></ol><p class="answer"><strong>Ответ</strong> 0, 1 или 2 пересечения в зависимости от m</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Вершина включена в график.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t66" hidden>
+<header><div class="overline">Функции · ОГЭ № 22</div><h2>График с выколотой точкой</h2></header>
+<section class="rule"><h3>Правило</h3><p>До сокращения выпиши ОДЗ. Построй упрощённый график и исключи запрещённые точки.</p></section>
+<section class="question"><h3>Задача</h3><p>Построй y = (x² − 1)/(x − 1). При каком m нет пересечения с y = m?</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="График с выколотой точкой: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><path d="M 42 85 L 285 85" stroke="#627b96" stroke-width="2.8" fill="none"/><path d="M 133 123 L 133 10" stroke="#627b96" stroke-width="2.8" fill="none"/><text x="289" y="80" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">x</text><text x="143" y="13" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">y</text><text x="123" y="97" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">0</text><path d="M 88 113 L 231 22" stroke="#179452" stroke-width="2.8" fill="none"/><circle cx="150" cy="74" r="4.3" fill="white" stroke="#184e92" stroke-width="2"/><text x="177" y="78" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">(1; 2)</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>ОДЗ: x ≠ 1.</li><li>При x ≠ 1 дробь равна x + 1. Рисуем прямую с выколотой точкой (1; 2).</li><li>У прямой y = 2 единственное возможное пересечение попадает в выколотую точку.</li></ol><p class="answer"><strong>Ответ</strong> m = 2</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Выколотая точка на рисунке отмечается пустым кружком.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t67" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 23</div><h2>Два шага: высота и площадь</h2></header>
+<section class="rule"><h3>Правило</h3><p>Ищи величину, нужную для последней формулы. Высоту часто можно найти в прямоугольном треугольнике.</p></section>
+<section class="question"><h3>Задача</h3><p>Боковые стороны равнобедренного треугольника равны 13 см, основание 10 см. Найди площадь.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Два шага: высота и площадь: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="40,111 155,19 275,111" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 155 19 L 155 111" stroke="#179452" stroke-width="2.8" fill="none" stroke-dasharray="6 4"/><text x="155" y="15" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="32" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="284" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="155" y="133" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">H</text><path d="M155 102 h9 v9" stroke="#179452" fill="none"/></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Высота к основанию делит его пополам: 5 и 5 см.</li><li>h = √(13² − 5²) = 12 см.</li><li>S = 10 · 12/2 = 60 см².</li></ol><p class="answer"><strong>Ответ</strong> 60 см²</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>Поясни, почему основание делится пополам.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t68" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 24</div><h2>Как записать доказательство</h2></header>
+<section class="rule"><h3>Правило</h3><p>Запиши, что дано, найди нужный признак, укажи обоснование каждого шага и сформулируй вывод.</p></section>
+<section class="question"><h3>Задача</h3><p>AB = AC, M — середина BC. Докажи, что AM — биссектриса угла BAC.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Как записать доказательство: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="40,111 155,19 275,111" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 155 19 L 155 111" stroke="#179452" stroke-width="2.8" fill="none" stroke-dasharray="6 4"/><text x="155" y="15" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">A</text><text x="32" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">B</text><text x="284" y="121" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">C</text><text x="155" y="133" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">M</text><path d="M155 102 h9 v9" stroke="#179452" fill="none"/></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>BM = CM, потому что M — середина. AM — общая сторона.</li><li>Вместе с AB = AC это даёт равенство ABM и ACM по трём сторонам.</li><li>Значит, ∠BAM = ∠MAC. По определению AM — биссектриса.</li></ol><p class="answer"><strong>Ответ</strong> AM — биссектриса</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>На чертеже можно увидеть идею, а равенство нужно обосновать.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article><article class="sheet" id="t69" hidden>
+<header><div class="overline">Геометрия · ОГЭ № 25</div><h2>Высота к гипотенузе и подобие</h2></header>
+<section class="rule"><h3>Правило</h3><p>Высота h к гипотенузе делит её на отрезки p и q. Из подобия малых треугольников следует h² = pq.</p></section>
+<section class="question"><h3>Задача</h3><p>Высота к гипотенузе делит её на отрезки 4 и 9 см. Найди высоту.</p><figure><svg viewBox="0 0 320 140" role="img" aria-label="Высота к гипотенузе и подобие: схематический рисунок" xmlns="http://www.w3.org/2000/svg"><polygon points="85,110 125,50 215,110" fill="#edf6ff" stroke="#255397" stroke-width="2.8"/><path d="M 125 50 L 125 110" stroke="#179452" stroke-width="2.8" fill="none" stroke-dasharray="6 4"/><path d="M125 101 h9 v9 M117 56 l6 8 8-6" fill="none" stroke="#179452" stroke-width="1.8"/><text x="104" y="127" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">4</text><text x="170" y="127" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">9</text><text x="135" y="82" text-anchor="middle" fill="#192d4b" stroke="white" stroke-width="2" paint-order="stroke">h</text></svg><figcaption>Схема к памятке</figcaption></figure></section>
+<section class="solution"><h3>Решение по шагам</h3><ol><li>Два малых треугольника подобны по двум углам.</li><li>Пропорция соответствующих катетов: 4/h = h/9.</li><li>h² = 4 · 9 = 36, значит h = 6 см.</li></ol><p class="answer"><strong>Ответ</strong> 6 см</p></section>
+<section class="warning"><h3>Проверь себя</h3><p>В этой формуле p и q — отрезки гипотенузы, а не катеты большого треугольника.</p></section>
+<div class="sheet-credit">«Просто математика» · Виктория Лемнару · <a href="https://t.me/prostomatematikka">t.me/prostomatematikka</a></div>
+</article></div><p id="empty" hidden>По этому запросу памяток нет.</p></div>
+</div>
+<footer><span>В № 1–5 типы расчётов зависят от сюжета и самого вопроса.</span><a href="https://fipi.ru/oge/demoversii-specifikacii-kodifikatory">Материалы ФИПИ</a></footer>
 </main><script>
-"use strict";
-function openGuide(){
- const match=/^#n([1-9]|1[0-9]|2[0-5])$/.exec(location.hash);
- const current=match ? "n"+match[1] : "n1";
- document.querySelectorAll(".guide").forEach(card=>{card.hidden=card.id!==current;});
- document.querySelectorAll(".guide-nav a").forEach(link=>{
-  if(link.hash==="#"+current)link.setAttribute("aria-current","true");
-  else link.removeAttribute("aria-current");
- });
+const topics=[{"id": "t01", "title": "Условные обозначения на плане", "category": "Практика", "numbers": [1]}, {"id": "t02", "title": "Как читать таблицу", "category": "Практика", "numbers": [1, 3]}, {"id": "t03", "title": "Масштаб и маршрут", "category": "Практика", "numbers": [2]}, {"id": "t04", "title": "Размеры автомобильных шин", "category": "Практика", "numbers": [2, 3]}, {"id": "t05", "title": "Площадь по плану", "category": "Практика", "numbers": [3]}, {"id": "t06", "title": "Форматы листов бумаги", "category": "Практика", "numbers": [3]}, {"id": "t07", "title": "Процент изменения", "category": "Практика", "numbers": [4]}, {"id": "t08", "title": "Покупка упаковок", "category": "Практика", "numbers": [5]}, {"id": "t09", "title": "Сравнение тарифов", "category": "Практика", "numbers": [5]}, {"id": "t10", "title": "Сложение и вычитание дробей", "category": "Вычисления", "numbers": [6]}, {"id": "t11", "title": "Умножение и деление дробей", "category": "Вычисления", "numbers": [6]}, {"id": "t12", "title": "Порядок действий и знаки", "category": "Вычисления", "numbers": [6]}, {"id": "t13", "title": "Числа на координатной прямой", "category": "Вычисления", "numbers": [7]}, {"id": "t14", "title": "Сравнение корней и дробей", "category": "Вычисления", "numbers": [7, 8]}, {"id": "t15", "title": "Свойства степеней", "category": "Вычисления", "numbers": [8]}, {"id": "t16", "title": "Квадратные корни", "category": "Вычисления", "numbers": [8]}, {"id": "t17", "title": "Формулы сокращённого умножения", "category": "Уравнения и алгебра", "numbers": [8, 20]}, {"id": "t18", "title": "Линейное уравнение", "category": "Уравнения и алгебра", "numbers": [9]}, {"id": "t19", "title": "Квадратное уравнение: дискриминант", "category": "Уравнения и алгебра", "numbers": [9, 20]}, {"id": "t20", "title": "Неполное квадратное уравнение", "category": "Уравнения и алгебра", "numbers": [9, 20]}, {"id": "t21", "title": "Дробно-рациональное уравнение", "category": "Уравнения и алгебра", "numbers": [9, 20]}, {"id": "t22", "title": "Система линейных уравнений", "category": "Уравнения и алгебра", "numbers": [20]}, {"id": "t23", "title": "Замена переменной", "category": "Уравнения и алгебра", "numbers": [20]}, {"id": "t24", "title": "Равновозможные исходы", "category": "Вероятность", "numbers": [10]}, {"id": "t25", "title": "Противоположное событие", "category": "Вероятность", "numbers": [10]}, {"id": "t26", "title": "График линейной функции", "category": "Функции", "numbers": [11]}, {"id": "t27", "title": "Парабола и её вершина", "category": "Функции", "numbers": [11, 22]}, {"id": "t28", "title": "График обратной пропорциональности", "category": "Функции", "numbers": [11]}, {"id": "t29", "title": "Подстановка в формулу", "category": "Вычисления", "numbers": [12]}, {"id": "t30", "title": "Как выразить переменную", "category": "Вычисления", "numbers": [12]}, {"id": "t31", "title": "Линейные неравенства", "category": "Уравнения и алгебра", "numbers": [13]}, {"id": "t32", "title": "Квадратные неравенства", "category": "Уравнения и алгебра", "numbers": [13, 20]}, {"id": "t33", "title": "Дробные неравенства", "category": "Уравнения и алгебра", "numbers": [20]}, {"id": "t34", "title": "Арифметическая прогрессия", "category": "Вычисления", "numbers": [14]}, {"id": "t35", "title": "Геометрическая прогрессия", "category": "Вычисления", "numbers": [14]}, {"id": "t36", "title": "Высота треугольника", "category": "Геометрия", "numbers": [15, 23, 24]}, {"id": "t37", "title": "Медиана треугольника", "category": "Геометрия", "numbers": [15, 23, 24]}, {"id": "t38", "title": "Биссектриса треугольника", "category": "Геометрия", "numbers": [15, 23, 24]}, {"id": "t39", "title": "Углы треугольника", "category": "Геометрия", "numbers": [15, 23]}, {"id": "t40", "title": "Равнобедренный треугольник", "category": "Геометрия", "numbers": [15, 19, 23, 24]}, {"id": "t41", "title": "Теорема Пифагора", "category": "Геометрия", "numbers": [15, 18, 23, 25]}, {"id": "t42", "title": "Синус, косинус и тангенс", "category": "Геометрия", "numbers": [15, 18, 23]}, {"id": "t43", "title": "Площадь треугольника", "category": "Геометрия", "numbers": [15, 17, 23, 25]}, {"id": "t44", "title": "Равенство: две стороны и угол между ними", "category": "Геометрия", "numbers": [19, 23, 24]}, {"id": "t45", "title": "Равенство: сторона и два прилежащих угла", "category": "Геометрия", "numbers": [19, 23, 24]}, {"id": "t46", "title": "Равенство: три стороны", "category": "Геометрия", "numbers": [19, 23, 24]}, {"id": "t47", "title": "Подобие: два угла", "category": "Геометрия", "numbers": [15, 23, 24, 25]}, {"id": "t48", "title": "Подобие: две стороны и угол между ними", "category": "Геометрия", "numbers": [15, 23, 24, 25]}, {"id": "t49", "title": "Подобие: три стороны", "category": "Геометрия", "numbers": [15, 23, 24, 25]}, {"id": "t50", "title": "Подобие: площади и высоты", "category": "Геометрия", "numbers": [23, 24, 25]}, {"id": "t51", "title": "Центральный и вписанный углы", "category": "Геометрия", "numbers": [16, 23, 25]}, {"id": "t52", "title": "Касательная и радиус", "category": "Геометрия", "numbers": [16, 23, 25]}, {"id": "t53", "title": "Длина окружности и площадь круга", "category": "Геометрия", "numbers": [16, 23]}, {"id": "t54", "title": "Вписанный четырёхугольник", "category": "Геометрия", "numbers": [16, 19, 25]}, {"id": "t55", "title": "Свойства параллелограмма", "category": "Геометрия", "numbers": [17, 19, 23, 24]}, {"id": "t56", "title": "Прямоугольник, ромб и квадрат", "category": "Геометрия", "numbers": [17, 19, 23]}, {"id": "t57", "title": "Трапеция: средняя линия и площадь", "category": "Геометрия", "numbers": [17, 23, 25]}, {"id": "t58", "title": "Площади четырёхугольников", "category": "Геометрия", "numbers": [17, 23]}, {"id": "t59", "title": "Длина отрезка на клетках", "category": "Геометрия", "numbers": [18]}, {"id": "t60", "title": "Площадь фигуры на клетках", "category": "Геометрия", "numbers": [18]}, {"id": "t61", "title": "Истинные утверждения и контрпримеры", "category": "Геометрия", "numbers": [19]}, {"id": "t62", "title": "Движение: скорость, время, путь", "category": "Текстовые задачи", "numbers": [21]}, {"id": "t63", "title": "Совместная работа", "category": "Текстовые задачи", "numbers": [21]}, {"id": "t64", "title": "Смеси и концентрация", "category": "Текстовые задачи", "numbers": [21]}, {"id": "t65", "title": "График функции с модулем", "category": "Функции", "numbers": [22]}, {"id": "t66", "title": "График с выколотой точкой", "category": "Функции", "numbers": [22]}, {"id": "t67", "title": "Два шага: высота и площадь", "category": "Геометрия", "numbers": [23]}, {"id": "t68", "title": "Как записать доказательство", "category": "Геометрия", "numbers": [24]}, {"id": "t69", "title": "Высота к гипотенузе и подобие", "category": "Геометрия", "numbers": [25]}];
+const $=id=>document.getElementById(id);
+const category=$("category"), number=$("number"), query=$("query"), list=$("topic-list");
+for(const c of new Set(topics.map(x=>x.category)))category.add(new Option(c,c));
+for(let n=1;n<=25;n++)number.add(new Option("№ "+n,n));
+const normalize=s=>s.toLocaleLowerCase("ru").replaceAll("ё","е").trim();
+function show(){
+  const visible=topics.filter(t=>(!category.value||t.category===category.value)&&(!number.value||t.numbers.includes(Number(number.value)))&&normalize(t.title).includes(normalize(query.value)));
+  const current=visible.find(t=>"#"+t.id===location.hash)||visible[0];
+  list.replaceChildren(...visible.map(t=>{
+    const a=document.createElement("a");
+    a.href="#"+t.id; a.textContent=t.title;
+    const small=document.createElement("small");
+    small.textContent="ОГЭ № "+t.numbers.join(", "); a.append(small);
+    if(t===current)a.setAttribute("aria-current","true");
+    return a;
+  }));
+  document.querySelectorAll(".sheet").forEach(card=>{card.hidden=card.id!==current?.id;});
+  $("empty").hidden=Boolean(current);
+  $("print-guide").disabled=!current;
 }
-window.addEventListener("hashchange",openGuide);
-document.querySelector("#print-guide").addEventListener("click",()=>window.print());
-openGuide();
+category.onchange=number.onchange=query.oninput=show;
+window.addEventListener("hashchange",show);
+$("print-guide").onclick=()=>window.print();
+show();
 </script></body></html>
